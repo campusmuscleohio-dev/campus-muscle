@@ -70,4 +70,5 @@ This is a URL Shortener application built with Next.js 15 and modern web develop
 - TailwindCSS classes are preferred, especially glassmorphism patterns
 - API routes go in `app/api/` following App Router conventions
 - Use Lucide React icons for consistent iconography
-- Import Prisma client from `prisma.ts` for database operations
+- Import Prisma client from `prisma.ts` for database operations - prisma client name is db
+- Follow standard react convention and make the front end components modular. The majority of the styling for each page should be done in a component, not on the page route itself.
