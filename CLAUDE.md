@@ -1,74 +1,89 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file guides Claude Code when working with code in this repository.
 
 ## Development Commands
 
-- **Start development server**: `npm run dev` (uses Turbopack for fast builds)
+- **Start development server**: `npm run dev` (Turbopack)
 - **Build for production**: `npm run build`
 - **Start production server**: `npm start`
 - **Lint code**: `npm run lint`
-- **Generate and Push schema to database**: `npx prisma generate`
+- **Generate Prisma client**: `npx prisma generate`
 - **Open Prisma Studio**: `npx prisma studio`
 
 ## Project Overview
 
-This is a URL Shortener application built with Next.js 15 and modern web development patterns. The application allows users to create shortened URLs and track their usage.
-
-### Pre-configured Authentication
-- NextAuth.js v5 (beta) with Google OAuth provider ready to use
-- Configuration in `auth.ts` exports handlers, signIn, signOut, and auth functions
-- API routes in `app/api/auth/[...nextauth]/route.ts` handle OAuth flow
-- Requires `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` environment variables
-- Authentication state handling already implemented in main page
+This is a basic website built on Next.js 15 (App Router) and modern React patterns. It uses TypeScript and Tailwind CSS, with optional Framer Motion for micro-interactions.
 
 ### Technical Foundation
-- **App Router**: Next.js 13+ app directory structure for file-based routing
-- **Server Actions**: "use server" pattern for backend functionality
-- **Styling**: TailwindCSS v4 with responsive design utilities
-- **TypeScript**: Full type safety throughout the application
-- **Modern React**: React 19 with latest patterns and features
+- **App Router** (`app/` directory)
+- **Server Actions** where applicable (`"use server"`)
+- **Styling**: Tailwind CSS v4 (utility-first)
+- **TypeScript** everywhere
+- **React 19** idioms
 
-### Key Technologies Stack
-- Next.js 15.4.4 with App router and Turbopack
-- React 19.1.0
-- TypeScript 5
-- TailwindCSS 4
-- NextAuth.js 5.0.0-beta.29
-- Prisma 6.2.0 with PostgreSQL
+### Supporting Libraries (if present)
+- NextAuth.js (v5 beta) for auth (Google OAuth supported)
+- Prisma (PostgreSQL) with UUID PKs
 - Framer Motion for animations
 - Lucide React for icons
-- Class Variance Authority (CVA) for component variants
-- ESLint 9 for code quality
+- Class Variance Authority (CVA) for variants
+- ESLint 9
 
 ### Design System & Theme
-- **Modern glassmorphism design** with gradient backgrounds and backdrop blur effects
-- **Color palette**: Purple/pink gradients as primary, blue/cyan as secondary, green/emerald as accent
-- **Theme configuration** available in `lib/theme.ts` with:
-  - Consistent color scales (50-900 shades)
-  - Pre-defined gradients for backgrounds and text
-  - Glassmorphism effect utilities
-  - Animation variants for Framer Motion
-- **Utility functions** in `lib/utils.ts` for:
-  - `cn()` function for conditional class merging
-  - Common animation variants (fadeInUp, fadeInLeft, fadeInRight, staggerChildren)
+- Theme tokens live in `lib/theme.ts` (colors, gradients, glassmorphism helpers, motion variants).
+- Prefer Tailwind utilities and theme tokens over hard-coded hex.
+- Maintain accessible color contrast (WCAG AA).
 
 ### Database & Prisma
-- **Schema location**: `schema.prisma` in project root
-- **Prisma client**: Configured in `lib/prisma.ts` with global instance for development
-- **Current model**: People table with id, email, firstName, lastName, createdAt, updatedAt
-- **Database**: PostgreSQL with UUID primary keys
-- **Environment**: Configure DATABASE_URL in `.env` file
+- **Schema**: `schema.prisma`
+- **Client**: `lib/prisma.ts` (global instance for dev) exported as `db`
+- **Env**: set `DATABASE_URL` in `.env`
 
-### Development Guidance
-- Components should be placed in the `components/` directory
-- Use TypeScript for all new files
-- Follow existing patterns for server actions and authentication
-- Use the theme configuration from `lib/theme.ts` for consistent colors and effects
-- Leverage Framer Motion for smooth animations using predefined variants
-- Use `cn()` utility for conditional styling
-- TailwindCSS classes are preferred, especially glassmorphism patterns
-- API routes go in `app/api/` following App Router conventions
-- Use Lucide React icons for consistent iconography
-- Import Prisma client from `prisma.ts` for database operations - prisma client name is db
-- Follow standard react convention and make the front end components modular. The majority of the styling for each page should be done in a component, not on the page route itself.
+### Code Conventions
+- Components in `components/` (keep page files thin).
+- Use `lib/utils.ts` for helpers (e.g., `cn()`).
+- Keep UI modular; avoid large monolith page files.
+- Follow existing auth/server-action patterns if present.
+
+---
+
+## Subagents
+
+We use two focused subagents to keep work clean and fast:
+
+- **wireframer**: Creates sitemap, scaffolds routes/components, handles layout/structure/a11y. **No color/visual design** decisions.
+- **colorist**: Applies color, theme tokens, gradients, and motion. **No structural changes**.
+
+Claude should prefer a two-step flow: **wireframer → colorist**.
+
+### Recommended Workflow
+
+1) **Wireframing pass** (structure first)
+   - Propose/update sitemap (e.g., `/`, `/about`, `/contact`, and any project-specific routes).
+   - Scaffold semantic layout (header/nav/main/footer), responsive structure, and neutral styles (grays/opacity/spacing).
+   - Create reusable components in `components/` (NavBar, Footer, Hero, FeaturesGrid, CTA, etc.).
+   - Produce a TODO list for **colorist**.
+
+2) **Color/styling pass**
+   - Read `lib/theme.ts` and apply tokens (primary/secondary/accent, gradients, glassmorphism).
+   - Add hover/focus states, verify contrast, and (if used) introduce light motion via Framer variants.
+   - Keep structure intact—visual changes only.
+   - Output a brief style-guide snippet (tokens, gradients, usage).
+
+### Guardrails
+- Do **not** add new heavyweight deps without explicit instruction.
+- Keep a11y in mind (landmarks, alt text, focus rings, keyboard nav).
+- Avoid hard-coded colors across components; route through `lib/theme.ts`.
+
+---
+
+## How to Use in Claude Code
+
+**Kickoff (wireframing):**
+> Use the **wireframer** subagent to propose a simple sitemap and scaffold `/`, `/about`, `/contact` with modular components (NavBar, Hero, FeaturesGrid, CTA, Footer). Keep styles neutral and output a short TODO for the colorist.
+
+**Color pass:**
+> Use the **colorist** subagent to apply the site’s theme from `lib/theme.ts`, add accessible focus states and subtle gradients to the hero, and keep the existing structure intact. Provide a short style-guide snippet at the end.
+
+If a red/white palette is desired, **colorist** should update theme tokens in `lib/theme.ts` (rather than hard-coding) and note any contrast adjustments needed.
