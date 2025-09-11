@@ -66,20 +66,20 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className={cn("w-full max-w-lg bg-white rounded-lg", theme.effects.shadow.soft, className)}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#000E0D]/50 backdrop-blur-sm">
+      <div className={cn("w-full max-w-lg bg-[#FFFBF4] rounded-lg", theme.effects.shadow.soft, className)}>
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div>
             <h2 className={cn("text-2xl font-bold", theme.gradients.text.heading)}>Get a Free Quote</h2>
-            <p className="text-text-600 mt-1">We'll get back to you within 24 hours</p>
+            <p className="text-[#9F4C49] mt-1">We'll get back to you within 24 hours</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-red-50 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="p-2 hover:bg-[#CCA09C]/20 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#D91D18]"
             aria-label="Close quote form"
           >
-            <X className="w-5 h-5 text-text-500" aria-hidden="true" />
+            <X className="w-5 h-5 text-[#9F4C49]" aria-hidden="true" />
           </button>
         </div>
 
@@ -95,7 +95,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {/* Name */}
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-text-700 mb-2">
+            <label htmlFor="name" className="block text-sm font-medium text-[#000E0D] mb-2">
               <User className="w-4 h-4 inline mr-2" aria-hidden="true" />
               Full Name *
             </label>
@@ -106,14 +106,14 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               value={formData.name}
               onChange={handleInputChange}
               required
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE]"
               placeholder="Your full name"
             />
           </div>
 
           {/* Phone */}
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-text-700 mb-2">
+            <label htmlFor="phone" className="block text-sm font-medium text-[#000E0D] mb-2">
               <Phone className="w-4 h-4 inline mr-2" aria-hidden="true" />
               Phone Number *
             </label>
@@ -124,14 +124,14 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               value={formData.phone}
               onChange={handleInputChange}
               required
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE]"
               placeholder="(330) 432-4056"
             />
           </div>
 
           {/* Service Type */}
           <div>
-            <label htmlFor="service" className="block text-sm font-medium text-text-700 mb-2">
+            <label htmlFor="service" className="block text-sm font-medium text-[#000E0D] mb-2">
               <Briefcase className="w-4 h-4 inline mr-2" aria-hidden="true" />
               Service Needed
             </label>
@@ -140,7 +140,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               name="service"
               value={formData.service}
               onChange={handleInputChange}
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white"
+              className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE] bg-white"
             >
               <option value="">Select a service</option>
               <option value="Junk Removal">Junk Removal</option>
@@ -152,7 +152,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
 
           {/* Email */}
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-text-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-[#000E0D] mb-2">
               <Mail className="w-4 h-4 inline mr-2" aria-hidden="true" />
               Email Address
             </label>
@@ -162,14 +162,14 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               name="email"
               value={formData.email}
               onChange={handleInputChange}
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE]"
               placeholder="your@email.com"
             />
           </div>
 
           {/* Address */}
           <div>
-            <label htmlFor="address" className="block text-sm font-medium text-text-700 mb-2">
+            <label htmlFor="address" className="block text-sm font-medium text-[#000E0D] mb-2">
               <MapPin className="w-4 h-4 inline mr-2" aria-hidden="true" />
               Service Address (Optional)
             </label>
@@ -179,14 +179,14 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               name="address"
               value={formData.address}
               onChange={handleInputChange}
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE]"
               placeholder="Columbus, OH"
             />
           </div>
 
           {/* Description */}
           <div>
-            <label htmlFor="description" className="block text-sm font-medium text-text-700 mb-2">
+            <label htmlFor="description" className="block text-sm font-medium text-[#000E0D] mb-2">
               <FileText className="w-4 h-4 inline mr-2" aria-hidden="true" />
               Job Description *
             </label>
@@ -197,7 +197,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               onChange={handleInputChange}
               required
               rows={4}
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent resize-none"
+              className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE] resize-none"
               placeholder="Describe what you need help with (junk removal, moving help, etc.)"
             />
           </div>
@@ -224,10 +224,10 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
 
           {/* Call Option */}
           <div className="text-center pt-4 border-t">
-            <p className="text-sm text-text-600 mb-2">Prefer to talk? Call us now:</p>
+            <p className="text-sm text-[#9F4C49] mb-2">Prefer to talk? Call us now:</p>
             <a 
               href="tel:+13304324056"
-              className={cn("font-semibold focus:outline-none focus:underline transition-colors", theme.gradients.text.primary, "hover:text-red-700")}
+              className={cn("font-semibold focus:outline-none focus:underline transition-colors", theme.gradients.text.primary, "hover:text-[#9C1B17]")}
             >
               330-432-4056
             </a>

@@ -28,7 +28,7 @@ export default function FloatingCallButton({ className }: FloatingCallButtonProp
       <a
         href="tel:+13304324056"
         className={cn(
-          "fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 px-4 py-3 text-white rounded-full shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2",
+          "fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 px-4 py-3 text-[#FFF6EE] rounded-full shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2",
           theme.effects.button.primary,
           theme.effects.shadow.glow,
           isVisible 
