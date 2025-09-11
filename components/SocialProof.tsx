@@ -67,9 +67,9 @@ export default function SocialProof({ className }: SocialProofProps) {
   ];
 
   const stats = [
-    { number: "100%", label: "Recommend to Friends and Family" },
     { number: "4.8★", label: "Average Rating" },
     { number: "24hr", label: "Response Time" },
+    { number: "100%", label: "On Time Arrival" },
     { number: "100%", label: "Satisfaction Rate" }
   ];
 
