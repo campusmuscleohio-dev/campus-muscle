@@ -49,26 +49,26 @@ export default function SocialProof({ className }: SocialProofProps) {
     {
       name: "Sarah Mitchell",
       location: "Short North, Columbus",
-      text: "These guys were amazing! Cleaned out my entire basement in just 2 hours. Professional, friendly, and way more affordable than the big companies. Definitely calling them again!",
+      text: "These guys were awesome! Cleaned out my entire basement in 2 hours. They were very professional and fun to talk to.",
       rating: 5
     },
     {
       name: "Mike Johnson",
       location: "Dublin, OH",
-      text: "Needed help moving a few heavy pieces of furniture. The students were hardworking and handled everything carefully. Great to support local students while getting excellent service.",
+      text: "Cool dudes. Did a nice job. I would definitely recommend.",
       rating: 5
     },
     {
       name: "Jennifer Chen",
       location: "German Village",
-      text: "Quick response, fair pricing, and they worked around my schedule. Removed all my old furniture and appliances with a smile. Highly recommend Campus Muscle!",
+      text: "Quick response, affordable pricing, and they worked around my schedule. Mikey and his team were able to remove everything in short order. Highly recommend!",
       rating: 5
     }
   ];
 
   const stats = [
-    { number: "500+", label: "Jobs Completed" },
-    { number: "4.9★", label: "Average Rating" },
+    { number: "100%", label: "Recommend to Friends and Family" },
+    { number: "4.8★", label: "Average Rating" },
     { number: "24hr", label: "Response Time" },
     { number: "100%", label: "Satisfaction Rate" }
   ];
@@ -86,7 +86,7 @@ export default function SocialProof({ className }: SocialProofProps) {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
               <div className={cn("text-3xl md:text-4xl font-bold mb-2", theme.gradients.text.primary)}>
