@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { theme } from '@/lib/theme';
+import Image from 'next/image';
 
 interface FooterProps {
   className?: string;
@@ -15,9 +16,9 @@ export default function Footer({ className }: FooterProps) {
     <footer className={cn("text-[#FFF6EE]", theme.gradients.hero, className)}>
       {/* Tagline Bar */}
       <div className="border-t border-[#9F4C49]/50 bg-gradient-to-r from-[#9C1B17] to-[#000E0D]">
-        <div className={cn(theme.spacing.container, "py-6")}>
+        <div className={cn(theme.spacing.container, "py-4")}>
           <div className="text-center">
-            <div className="text-lg font-bold text-[#FFF6EE] mb-2">
+            <div className="text-base font-bold text-[#FFF6EE] mb-2">
               SUPPORT LOCAL STUDENTS. GET IT DONE RIGHT.
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

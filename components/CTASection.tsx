@@ -14,24 +14,24 @@ export default function CTASection({ className, onGetQuote }: CTASectionProps) {
   return (
     <section className={cn(theme.spacing.section, "text-[#FFF6EE]", theme.gradients.hero, className)}>
       <div className={cn(theme.spacing.container, "text-center")}>
-        <div className="max-w-3xl mx-auto space-y-8">
+        <div className="max-w-3xl mx-auto space-y-6">
           <div className="space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold">
+            <h2 className="text-2xl md:text-3xl font-bold">
               Ready to Get Started?
             </h2>
-            <p className="text-xl text-[#CCA09C]">
+            <p className="text-lg text-[#CCA09C]">
               Don't let junk removal and moving tasks pile up. Get a free quote today and see why Columbus chooses Campus Muscle.
             </p>
           </div>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a 
               href="tel:+13304324056"
-              className={cn("inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#FFF6EE] text-[#D91D18] rounded-lg hover:bg-[#FFFBF4] hover:text-[#9C1B17] transition-all text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-[#FFF6EE] focus:ring-offset-2 focus:ring-offset-[#9C1B17]", theme.effects.shadow.glow)}
+              className={cn("inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FFF6EE] text-[#D91D18] rounded-lg hover:bg-[#FFFBF4] hover:text-[#9C1B17] transition-all text-base font-semibold focus:outline-none focus:ring-2 focus:ring-[#FFF6EE] focus:ring-offset-2 focus:ring-offset-[#9C1B17]", theme.effects.shadow.glow)}
               aria-label="Call Campus Muscle at 330-432-4056"
             >
-              <Phone className="w-5 h-5" aria-hidden="true" />
+              <Phone className="w-4 h-4" aria-hidden="true" />
               Call or Text 330-432-4056
             </a>
             
@@ -39,23 +39,23 @@ export default function CTASection({ className, onGetQuote }: CTASectionProps) {
               variant="outline"
               size="lg"
               onClick={onGetQuote}
-              className={cn("inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-semibold border-2 border-[#FFF6EE] text-[#FFF6EE] hover:bg-[#FFF6EE] hover:text-[#D91D18] transition-all focus:ring-[#FFF6EE]", theme.effects.shadow.glow)}
+              className={cn("inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold border-2 border-[#FFF6EE] text-[#FFF6EE] hover:bg-[#FFF6EE] hover:text-[#D91D18] transition-all focus:ring-[#FFF6EE]", theme.effects.shadow.glow)}
             >
-              <FileText className="w-5 h-5" aria-hidden="true" />
+              <FileText className="w-4 h-4" aria-hidden="true" />
               Get a Free Quote
             </Button>
           </div>
 
           {/* Value Props */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-12 border-t border-[#9F4C49]/50">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-[#9F4C49]/50">
             <div className="text-center">
-              <div className="text-lg font-semibold mb-2">Support Local Students</div>
+              <div className="text-base font-semibold mb-2">Support Local Students</div>
               <p className="text-[#CCA09C] text-sm">
                 Help hardworking students earn while they learn. Student-owned means affordable, dependable service.
               </p>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold mb-2">Get It Done Right</div>
+              <div className="text-base font-semibold mb-2">Get It Done Right</div>
               <p className="text-[#CCA09C] text-sm">
                 Professional service with the energy and dedication of students. Quality work, every time.
               </p>
