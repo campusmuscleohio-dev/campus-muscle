@@ -3,7 +3,7 @@
 import { cn } from '@/lib/utils';
 import { Phone } from 'lucide-react';
 import { theme } from '@/lib/theme';
-import Image from 'next/image';
+import CampusMuscleLogo from './CampusMuscleLogo';
 
 interface NavBarProps {
   className?: string;
@@ -15,14 +15,7 @@ export default function NavBar({ className }: NavBarProps) {
       <div className={cn(theme.spacing.container, "h-16 flex items-center justify-between")}>
         {/* Logo */}
         <div className="flex items-center">
-          <Image
-            src="/cm_logo_trans.png"
-            alt="Campus Muscle"
-            width={150}
-            height={100}
-            className="h-12 w-auto"
-            priority
-          />
+          <CampusMuscleLogo size="sm" showTagline={false} />
         </div>
 
         {/* Phone CTA */}

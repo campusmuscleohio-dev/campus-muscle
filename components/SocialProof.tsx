@@ -55,7 +55,7 @@ export default function SocialProof({ className }: SocialProofProps) {
     {
       name: "Mike Johnson",
       location: "Dublin, OH",
-      text: "Cool dudes. Did a nice job. I would definitely recommend.",
+      text: "Cool dudes. Showed up on time. Did a nice job. I would definitely recommend.",
       rating: 5
     },
     {

@@ -49,10 +49,11 @@ export default function Hero({ className, onGetQuote }: HeroProps) {
               </Button>
             </div>
 
-            {/* Service Area */}
+            {/* Service Area 
             <p className="text-base text-[#9F4C49]">
               <span className="font-semibold text-[#000E0D]">Service Area:</span> Columbus + Suburbs
             </p>
+            */}
           </div>
 
           {/* Logo Visual */}
