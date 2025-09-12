@@ -2,16 +2,15 @@
 
 import { cn } from '@/lib/utils';
 import { Phone, FileText } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { theme } from '@/lib/theme';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface HeroProps {
   className?: string;
-  onGetQuote?: () => void;
 }
 
-export default function Hero({ className, onGetQuote }: HeroProps) {
+export default function Hero({ className }: HeroProps) {
   return (
     <section className={cn(theme.spacing.section, "md:py-24 bg-gradient-to-br from-[#FFF6EE] via-[#FFFBF4] to-[#F2E4DE]", className)}>
       <div className={theme.spacing.container}>
@@ -38,15 +37,13 @@ export default function Hero({ className, onGetQuote }: HeroProps) {
                 Call or Text 330-432-4056
               </a>
               
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={onGetQuote}
-                className={cn("inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold border-2 border-[#9F4C49] hover:border-[#D91D18]", theme.effects.button.secondary)}
+              <Link
+                href="/quote"
+                className={cn("inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold border-2 border-[#9F4C49] hover:border-[#D91D18] rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2", theme.effects.button.secondary)}
               >
                 <FileText className="w-4 h-4" aria-hidden="true" />
                 Get a Free Quote
-              </Button>
+              </Link>
             </div>
 
             {/* Service Area 

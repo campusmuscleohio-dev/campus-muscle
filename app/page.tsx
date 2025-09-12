@@ -1,6 +1,3 @@
-'use client';
-
-import { useState } from 'react';
 import NavBar from '@/components/NavBar';
 import Hero from '@/components/Hero';
 import ServicesGrid from '@/components/ServicesGrid';
@@ -10,7 +7,6 @@ import SocialProof from '@/components/SocialProof';
 import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
 import FloatingCallButton from '@/components/FloatingCallButton';
-import QuoteForm from '@/components/QuoteForm';
 
 // JSON-LD structured data for local business (moved outside component to avoid hydration issues)
 const structuredData = {
@@ -45,11 +41,6 @@ const structuredData = {
 };
 
 export default function Home() {
-  const [isQuoteFormOpen, setIsQuoteFormOpen] = useState(false);
-
-  const openQuoteForm = () => setIsQuoteFormOpen(true);
-  const closeQuoteForm = () => setIsQuoteFormOpen(false);
-
   return (
     <>
       {/* JSON-LD Schema */}
@@ -63,24 +54,18 @@ export default function Home() {
         <NavBar />
         
         <main>
-          <Hero onGetQuote={openQuoteForm} />
+          <Hero />
           <ServicesGrid />
           <HowItWorks />
           <ServiceArea />
           <SocialProof />
-          <CTASection onGetQuote={openQuoteForm} />
+          <CTASection />
         </main>
         
         <Footer />
         
         {/* Mobile Floating Call Button */}
         <FloatingCallButton />
-        
-        {/* Quote Form Modal */}
-        <QuoteForm 
-          isOpen={isQuoteFormOpen} 
-          onClose={closeQuoteForm}
-        />
       </div>
     </>
   );

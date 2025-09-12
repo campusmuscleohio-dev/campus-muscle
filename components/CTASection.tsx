@@ -2,15 +2,14 @@
 
 import { cn } from '@/lib/utils';
 import { Phone, FileText } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { theme } from '@/lib/theme';
+import Link from 'next/link';
 
 interface CTASectionProps {
   className?: string;
-  onGetQuote?: () => void;
 }
 
-export default function CTASection({ className, onGetQuote }: CTASectionProps) {
+export default function CTASection({ className }: CTASectionProps) {
   return (
     <section className={cn(theme.spacing.section, "text-[#FFF6EE]", theme.gradients.hero, className)}>
       <div className={cn(theme.spacing.container, "text-center")}>
@@ -35,15 +34,13 @@ export default function CTASection({ className, onGetQuote }: CTASectionProps) {
               Call or Text 330-432-4056
             </a>
             
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={onGetQuote}
-              className={cn("inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold border-2 border-[#FFF6EE] text-[#FFF6EE] hover:bg-[#FFF6EE] hover:text-[#D91D18] transition-all focus:ring-[#FFF6EE]", theme.effects.shadow.glow)}
+            <Link
+              href="/quote"
+              className={cn("inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold border-2 border-[#FFF6EE] text-[#FFF6EE] hover:bg-[#FFF6EE] hover:text-[#D91D18] transition-all focus:ring-[#FFF6EE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FFF6EE] focus:ring-offset-2 focus:ring-offset-[#9C1B17]", theme.effects.shadow.glow)}
             >
               <FileText className="w-4 h-4" aria-hidden="true" />
               Get a Free Quote
-            </Button>
+            </Link>
           </div>
 
           {/* Value Props */}
