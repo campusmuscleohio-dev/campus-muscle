@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { theme } from '@/lib/theme';
 
 interface QuoteFormSectionProps {
   className?: string;
@@ -17,9 +18,9 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
     itemLocation: '',
     timeline: '',
     preferredTime: '',
-    contactMethod: 'E-mail',
+    contactMethod: '',
     jobAddress: '',
-    photos: [],
+    photos: [] as File[],
     hearAboutUs: ''
   });
 
@@ -33,9 +34,14 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
+    if (files.length > 5) {
+      alert('Please select a maximum of 5 files.');
+      e.target.value = ''; // Clear the input
+      return;
+    }
     setFormData(prev => ({
       ...prev,
-      photos: files.slice(0, 5) // Limit to 5 files
+      photos: files
     }));
   };
 
@@ -46,8 +52,8 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
   };
 
   return (
-    <section className={cn("py-16 bg-white", className)}>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className={cn(theme.spacing.section, "bg-[#FFFBF4]", className)}>
+      <div className={cn(theme.spacing.container, "max-w-3xl")}>
         <form onSubmit={handleSubmit} className="space-y-8">
           
           {/* Contact Information */}
@@ -65,9 +71,10 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                   type="text"
                   name="fullName"
                   required
+                  maxLength={1000}
                   value={formData.fullName}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 />
               </div>
               
@@ -79,9 +86,10 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                   type="tel"
                   name="phoneNumber"
                   required
+                  maxLength={1000}
                   value={formData.phoneNumber}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 />
               </div>
             </div>
@@ -93,9 +101,10 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
               <input
                 type="email"
                 name="email"
+                maxLength={1000}
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               />
             </div>
           </div>
@@ -115,7 +124,7 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 required
                 value={formData.service}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select a service</option>
                 <option value="Junk Removal">Junk Removal</option>
@@ -134,10 +143,11 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
               <textarea
                 name="jobDescription"
                 required
+                maxLength={1000}
                 rows={4}
                 value={formData.jobDescription}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors resize-vertical"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] resize-vertical"
                 placeholder="Please describe what you need help with..."
               />
             </div>
@@ -151,7 +161,7 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 required
                 value={formData.itemLocation}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select location</option>
                 <option value="Curbside / Driveway / Garage">Curbside / Driveway / Garage</option>
@@ -173,13 +183,14 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-[#000E0D] mb-2">
-                  How soon will you need this done?
+                  How soon will you need this done? *
                 </label>
                 <select
                   name="timeline"
+                  required
                   value={formData.timeline}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
                   <option value="">Select timeline</option>
                   <option value="ASAP">ASAP</option>
@@ -191,14 +202,13 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
               
               <div>
                 <label className="block text-sm font-medium text-[#000E0D] mb-2">
-                  Preferred time of day *
+                  Preferred time of day (optional)
                 </label>
                 <select
                   name="preferredTime"
-                  required
                   value={formData.preferredTime}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
                   <option value="">Select time</option>
                   <option value="Morning (8AM–12PM)">Morning (8AM–12PM)</option>
@@ -225,8 +235,9 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 required
                 value={formData.contactMethod}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
+                <option value="">Select contact</option>
                 <option value="Text">Text</option>
                 <option value="Call">Call</option>
                 <option value="E-mail">E-mail</option>
@@ -241,9 +252,10 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 type="text"
                 name="jobAddress"
                 required
+                maxLength={1000}
                 value={formData.jobAddress}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 placeholder="Enter the full address where service is needed"
               />
             </div>
@@ -258,7 +270,7 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 multiple
                 accept="image/*"
                 onChange={handleFileChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#F2E4DE] file:text-[#000E0D] hover:file:bg-[#E5D3C8]"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#F2E4DE] file:text-[#000E0D] hover:file:bg-[#CCA09C]"
               />
               <p className="text-sm text-gray-500 mt-1">
                 Photos help us provide more accurate quotes
@@ -276,7 +288,7 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 name="hearAboutUs"
                 value={formData.hearAboutUs}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors"
+                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select an option</option>
                 <option value="Saw a flyer">Saw a flyer</option>
@@ -290,7 +302,7 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
           <div className="pt-6">
             <button
               type="submit"
-              className="w-full bg-[#D91D18] hover:bg-[#B91C1C] text-white font-semibold py-4 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2 shadow-lg hover:shadow-xl"
+              className={cn("w-full font-semibold py-4 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2", theme.effects.button.primary, theme.effects.shadow.glow)}
             >
               Submit Quote Request
             </button>
