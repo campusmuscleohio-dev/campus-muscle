@@ -3,13 +3,14 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { theme } from '@/lib/theme';
+import { QuoteFormData } from '@/types';
 
 interface QuoteFormSectionProps {
   className?: string;
 }
 
 export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<QuoteFormData>({
     fullName: '',
     phoneNumber: '',
     email: '',
@@ -20,7 +21,7 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
     preferredTime: '',
     contactMethod: '',
     jobAddress: '',
-    photos: [] as File[],
+    photos: [],
     hearAboutUs: ''
   });
 
