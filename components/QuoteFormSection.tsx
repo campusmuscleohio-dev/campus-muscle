@@ -4,34 +4,33 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { theme } from '@/lib/theme';
 import { QuoteFormData } from '@/types';
+import { useFormStatus } from 'react-dom';
 
 interface QuoteFormSectionProps {
   className?: string;
+  onSubmit: (formData: FormData) => Promise<{ success: boolean; message?: string; error?: string }>;
 }
 
-export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
-  const [formData, setFormData] = useState<QuoteFormData>({
-    fullName: '',
-    phoneNumber: '',
-    email: '',
-    service: '',
-    jobDescription: '',
-    itemLocation: '',
-    timeline: '',
-    preferredTime: '',
-    contactMethod: '',
-    jobAddress: '',
-    photos: [],
-    hearAboutUs: ''
-  });
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className={cn(
+        "w-full font-semibold py-4 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
+        theme.effects.button.primary,
+        theme.effects.shadow.glow
+      )}
+    >
+      {pending ? 'Submitting...' : 'Submit Quote Request'}
+    </button>
+  );
+}
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
+export default function QuoteFormSection({ className, onSubmit }: QuoteFormSectionProps) {
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -40,22 +39,74 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
       e.target.value = ''; // Clear the input
       return;
     }
-    setFormData(prev => ({
-      ...prev,
-      photos: files
-    }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Form submission logic would go here
-    console.log('Form submitted:', formData);
+  const handleSubmit = async (formData: FormData) => {
+    setMessage(null);
+    
+    const result = await onSubmit(formData);
+    
+    if (result.success) {
+      setMessage({ type: 'success', text: result.message || 'Quote submitted successfully!' });
+      // Reset form
+      const form = document.querySelector('form') as HTMLFormElement;
+      if (form) form.reset();
+    } else {
+      setMessage({ type: 'error', text: result.error || 'Failed to submit quote. Please try again.' });
+    }
   };
 
   return (
     <section className={cn(theme.spacing.section, "bg-[#FFFBF4]", className)}>
       <div className={cn(theme.spacing.container, "max-w-3xl")}>
-        <form onSubmit={handleSubmit} className="space-y-8">
+        {/* Full Screen Message Overlay */}
+        {message && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className={cn(
+              "bg-white rounded-lg p-8 max-w-md w-full text-center shadow-2xl",
+              "transform transition-all duration-300"
+            )}>
+              <div className={cn(
+                "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4",
+                message.type === 'success' 
+                  ? "bg-green-100 text-green-600" 
+                  : "bg-red-100 text-red-600"
+              )}>
+                {message.type === 'success' ? (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                ) : (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                )}
+              </div>
+              <h3 className={cn(
+                "text-lg font-semibold mb-2",
+                message.type === 'success' ? "text-green-800" : "text-red-800"
+              )}>
+                {message.type === 'success' ? 'Quote Submitted Successfully!' : 'Submission Failed'}
+              </h3>
+              <p className="text-gray-600 mb-6">
+                {message.text}
+              </p>
+              <button
+                onClick={() => setMessage(null)}
+                className={cn(
+                  "w-full py-3 px-6 rounded-lg font-semibold transition-colors",
+                  message.type === 'success'
+                    ? "bg-green-600 hover:bg-green-700 text-white"
+                    : "bg-red-600 hover:bg-red-700 text-white"
+                )}
+              >
+                {message.type === 'success' ? 'Close' : 'Try Again'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <form action={handleSubmit} className="space-y-8">
           
           {/* Contact Information */}
           <div className="space-y-6">
@@ -73,8 +124,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                   name="fullName"
                   required
                   maxLength={1000}
-                  value={formData.fullName}
-                  onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 />
               </div>
@@ -88,8 +137,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                   name="phoneNumber"
                   required
                   maxLength={1000}
-                  value={formData.phoneNumber}
-                  onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 />
               </div>
@@ -103,8 +150,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 type="email"
                 name="email"
                 maxLength={1000}
-                value={formData.email}
-                onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               />
             </div>
@@ -123,8 +168,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
               <select
                 name="service"
                 required
-                value={formData.service}
-                onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select a service</option>
@@ -146,8 +189,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 required
                 maxLength={1000}
                 rows={4}
-                value={formData.jobDescription}
-                onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] resize-vertical"
                 placeholder="Please describe what you need help with..."
               />
@@ -160,8 +201,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
               <select
                 name="itemLocation"
                 required
-                value={formData.itemLocation}
-                onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select location</option>
@@ -189,8 +228,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 <select
                   name="timeline"
                   required
-                  value={formData.timeline}
-                  onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
                   <option value="">Select timeline</option>
@@ -207,8 +244,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 </label>
                 <select
                   name="preferredTime"
-                  value={formData.preferredTime}
-                  onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
                   <option value="">Select time</option>
@@ -234,8 +269,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
               <select
                 name="contactMethod"
                 required
-                value={formData.contactMethod}
-                onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select contact</option>
@@ -254,8 +287,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
                 name="jobAddress"
                 required
                 maxLength={1000}
-                value={formData.jobAddress}
-                onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 placeholder="Enter the full address where service is needed"
               />
@@ -287,8 +318,6 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
               </label>
               <select
                 name="hearAboutUs"
-                value={formData.hearAboutUs}
-                onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select an option</option>
@@ -301,12 +330,7 @@ export default function QuoteFormSection({ className }: QuoteFormSectionProps) {
 
           {/* Submit Button */}
           <div className="pt-6">
-            <button
-              type="submit"
-              className={cn("w-full font-semibold py-4 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2", theme.effects.button.primary, theme.effects.shadow.glow)}
-            >
-              Submit Quote Request
-            </button>
+            <SubmitButton />
             <p className="text-sm text-gray-500 text-center mt-3">
               We'll get back to you within 24 hours with your personalized quote
             </p>

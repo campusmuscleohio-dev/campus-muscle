@@ -4,12 +4,16 @@ import { QuoteFormData } from '@/types';
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendQuoteNotification(quoteData: QuoteFormData) {
-  try {
-    const { data, error } = await resend.emails.send({
-      from: 'Campus Muscle Quote <quotes@campusmuscle.com>', // Replace with your verified domain
-      to: ['your-email@example.com'], // Replace with your email address
-      subject: `New Quote Request from ${quoteData.fullName}`,
-      html: `
+    try {
+        // Validate environment variables
+        if (!process.env.RESEND_API_KEY) {
+            throw new Error('RESEND_API_KEY environment variable is not set');
+        }
+        const { data, error } = await resend.emails.send({
+            from: 'Campus Muscle Quote <onboarding@resend.dev>', // Replace with your verified domain
+            to: ['nhleonard05@gmail.com'], // Replace with your email address
+            subject: `New Quote Request from ${quoteData.fullName}`,
+            html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #FFFBF4;">
           <div style="background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
             <h1 style="color: #D91D18; margin-bottom: 20px; text-align: center;">New Quote Request - Campus Muscle</h1>
@@ -64,49 +68,54 @@ export async function sendQuoteNotification(quoteData: QuoteFormData) {
           </div>
         </div>
       `,
-      // Include photo attachments if present
-      attachments: quoteData.photos.length > 0 ? await processPhotoAttachments(quoteData.photos) : undefined
-    });
+            // Include photo attachments if present
+            attachments: quoteData.photos.length > 0 ? await processPhotoAttachments(quoteData.photos) : undefined
+        });
 
-    if (error) {
-      console.error('Error sending quote notification:', error);
-      throw new Error(`Failed to send quote notification: ${error.message}`);
+        if (error) {
+            console.error('Error sending quote notification:', error);
+            const errorMessage = error?.message || error?.name || 'Unknown error occurred';
+            throw new Error(`Failed to send quote notification: ${errorMessage}`);
+        }
+        return { success: true, messageId: data?.id };
+
+    } catch (error) {
+        console.error('Unexpected error sending quote notification:', error);
+
+        // Provide more detailed error information
+        if (error instanceof Error) {
+            throw new Error(`Email sending failed: ${error.message}`);
+        } else {
+            throw new Error(`Email sending failed: ${String(error)}`);
+        }
     }
-
-    console.log('Quote notification sent successfully:', data?.id);
-    return { success: true, messageId: data?.id };
-    
-  } catch (error) {
-    console.error('Unexpected error sending quote notification:', error);
-    throw error;
-  }
 }
 
 // Helper function to process photo attachments
 async function processPhotoAttachments(photos: File[]) {
-  const attachments = [];
-  
-  for (let i = 0; i < photos.length; i++) {
-    const file = photos[i];
-    
-    // Convert File to ArrayBuffer, then to Base64
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    const base64Content = buffer.toString('base64');
-    
-    // Create safe filename
-    const timestamp = Date.now();
-    const fileExtension = file.name.split('.').pop() || 'jpg';
-    const safeFileName = `photo_${i + 1}_${timestamp}.${fileExtension}`;
-    
-    attachments.push({
-      content: base64Content,
-      filename: safeFileName,
-      type: file.type || 'image/jpeg', // Fallback to jpeg if type is unknown
-    });
-  }
-  
-  return attachments;
+    const attachments = [];
+
+    for (let i = 0; i < photos.length; i++) {
+        const file = photos[i];
+
+        // Convert File to ArrayBuffer, then to Base64
+        const arrayBuffer = await file.arrayBuffer();
+        const buffer = Buffer.from(arrayBuffer);
+        const base64Content = buffer.toString('base64');
+
+        // Create safe filename
+        const timestamp = Date.now();
+        const fileExtension = file.name.split('.').pop() || 'jpg';
+        const safeFileName = `photo_${i + 1}_${timestamp}.${fileExtension}`;
+
+        attachments.push({
+            content: base64Content,
+            filename: safeFileName,
+            type: file.type || 'image/jpeg', // Fallback to jpeg if type is unknown
+        });
+    }
+
+    return attachments;
 }
 
 export default sendQuoteNotification;

@@ -3,6 +3,7 @@ import Footer from '@/components/Footer';
 import FloatingCallButton from '@/components/FloatingCallButton';
 import QuotePageHero from '@/components/QuotePageHero';
 import QuoteFormSection from '@/components/QuoteFormSection';
+import { submitQuote } from './actions';
 
 export default function QuotePage() {
   return (
@@ -11,7 +12,7 @@ export default function QuotePage() {
       
       <main>
         <QuotePageHero />
-        <QuoteFormSection />
+        <QuoteFormSection onSubmit={submitQuote} />
       </main>
       
       <Footer />
