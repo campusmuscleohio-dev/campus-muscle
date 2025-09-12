@@ -6,12 +6,12 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export async function sendQuoteNotification(quoteData: QuoteFormData) {
     try {
         // Validate environment variables
-        if (!process.env.RESEND_API_KEY) {
+    if (!process.env.RESEND_API_KEY || !process.env.QUOTE_EMAIL) {
             throw new Error('RESEND_API_KEY environment variable is not set');
         }
         const { data, error } = await resend.emails.send({
             from: 'Campus Muscle Quote <onboarding@resend.dev>', // Replace with your verified domain
-            to: ['nhleonard05@gmail.com'], // Replace with your email address
+            to: [process.env.QUOTE_EMAIL], // Replace with your email address
             subject: `New Quote Request from ${quoteData.fullName}`,
             html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #FFFBF4;">
