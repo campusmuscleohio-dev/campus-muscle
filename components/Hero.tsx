@@ -17,12 +17,12 @@ export default function Hero({ className, onGetQuote }: HeroProps) {
       <div className={theme.spacing.container}>
         <div className="grid md:grid-cols-2 gap-8 items-center">
           {/* Content */}
-          <div className="space-y-6 flex flex-col justify-center">
+          <div className="space-y-6 flex flex-col justify-center ml-6">
             <div className="space-y-4">
-              <h1 className="text-3xl md:text-5xl font-bold text-[#000E0D] leading-tight">
+              <h1 className="text-3xl md:text-5xl font-bold text-[#000E0D] leading-tight whitespace-nowrap">
                 Junk Removal & Moving Help
               </h1>
-              <p className="text-lg text-[#9F4C49] leading-relaxed">
+              <p className="text-lg text-[#9F4C49] leading-relaxed whitespace-nowrap">
                 Student Owned & Operated • Affordable, dependable, ready when you are.
               </p>
             </div>
@@ -57,7 +57,7 @@ export default function Hero({ className, onGetQuote }: HeroProps) {
           </div>
 
           {/* Logo Visual */}
-          <div className="flex justify-center md:justify-center items-center">
+          <div className="flex justify-center md:justify-center items-center ml-28">
             <Image
               src="/cm_logo_trans.png"
               alt="Campus Muscle - Student Owned & Operated"
