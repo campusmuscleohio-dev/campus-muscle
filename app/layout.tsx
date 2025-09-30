@@ -13,19 +13,69 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Campus Muscle",
+  metadataBase: new URL('https://www.campus-muscle.com'), // Update with your actual domain
+  title: {
+    default: "Campus Muscle — Affordable Junk Removal & Moving Help in Columbus, OH",
+    template: "%s | Campus Muscle"
+  },
   description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are. Call 330-432-4056 for a free quote.",
-  keywords: "junk removal, moving help, Columbus, student owned, hauling, moving services, space cleanouts",
+  keywords: [
+    "junk removal Columbus",
+    "moving help Columbus OH",
+    "student junk removal",
+    "affordable hauling Columbus",
+    "moving services Columbus",
+    "space cleanouts Columbus",
+    "furniture removal Columbus",
+    "dorm cleanout",
+    "apartment move Columbus"
+  ],
+  authors: [{ name: "Campus Muscle" }],
+  creator: "Campus Muscle",
+  publisher: "Campus Muscle",
+  formatDetection: {
+    telephone: true,
+  },
   openGraph: {
-    title: "Campus Muscle — Junk Removal & Moving in Columbus",
+    title: "Campus Muscle — Affordable Junk Removal & Moving Help in Columbus, OH",
     description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are.",
-    type: "website",
+    url: "https://www.campus-muscle.com",
+    siteName: "Campus Muscle",
     locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg", // Create this 1200x630px image
+        width: 1200,
+        height: 630,
+        alt: "Campus Muscle - Junk Removal & Moving Services in Columbus"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Campus Muscle — Junk Removal & Moving in Columbus",
+    title: "Campus Muscle — Affordable Junk Removal & Moving Help in Columbus, OH",
     description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are.",
+    images: ["/og-image.jpg"], // Same image as OpenGraph
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    // Add these after claiming your sites
+    // google: 'your-google-verification-code',
+    // bing: 'your-bing-verification-code',
+  },
+  alternates: {
+    canonical: "https://www.campus-muscle.com",
   },
 };
 
