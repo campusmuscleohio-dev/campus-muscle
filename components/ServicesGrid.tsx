@@ -73,7 +73,7 @@ export default function ServicesGrid({ className }: ServicesGridProps) {
             Our Services
           </h2>
           <p className="text-lg text-[#9F4C49] max-w-3xl mx-auto">
-            Comprehensive junk removal and moving help services. We're your one-stop solution for getting things done right.
+            Comprehensive junk removal and moving help services. We&apos;re your one-stop solution for getting things done right.
           </p>
         </div>
 

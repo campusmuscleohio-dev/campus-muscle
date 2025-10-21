@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { theme } from '@/lib/theme';
-import { QuoteFormData } from '@/types';
 import { useFormStatus } from 'react-dom';
 
 interface QuoteFormSectionProps {
@@ -264,7 +263,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
-                What's the best way to contact you? *
+                What&apos;s the best way to contact you? *
               </label>
               <select
                 name="contactMethod"
@@ -332,7 +331,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
           <div className="pt-6">
             <SubmitButton />
             <p className="text-sm text-gray-500 text-center mt-3">
-              We'll get back to you within 24 hours with your personalized quote
+              We&apos;ll get back to you within 24 hours with your personalized quote
             </p>
           </div>
         </form>

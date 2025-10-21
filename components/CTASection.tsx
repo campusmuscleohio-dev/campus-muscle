@@ -19,7 +19,7 @@ export default function CTASection({ className }: CTASectionProps) {
               Ready to Get Started?
             </h2>
             <p className="text-lg text-[#CCA09C]">
-              Don't let junk removal and moving tasks pile up. Get a free quote today and see why Columbus chooses Campus Muscle.
+              Don&apos;t let junk removal and moving tasks pile up. Get a free quote today and see why Columbus chooses Campus Muscle.
             </p>
           </div>
 

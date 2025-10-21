@@ -1,9 +1,8 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { Phone, Mail, MapPin, Instagram, Facebook } from 'lucide-react';
+import { Instagram, Facebook } from 'lucide-react';
 import { theme } from '@/lib/theme';
-import Image from 'next/image';
 
 interface FooterProps {
   className?: string;

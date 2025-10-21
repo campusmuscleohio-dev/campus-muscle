@@ -72,7 +72,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
         <div className="flex items-center justify-between p-6 border-b">
           <div>
             <h2 className={cn("text-2xl font-bold", theme.gradients.text.heading)}>Get a Free Quote</h2>
-            <p className="text-[#9F4C49] mt-1">We'll get back to you within 24 hours</p>
+            <p className="text-[#9F4C49] mt-1">We&apos;ll get back to you within 24 hours</p>
           </div>
           <button
             onClick={onClose}
@@ -87,7 +87,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
         {showSuccess && (
           <div className="p-6 bg-green-50 border-b border-green-200">
             <div className="text-green-800 font-semibold">Quote Request Sent!</div>
-            <div className="text-green-700 text-sm">We'll contact you soon with your free estimate.</div>
+            <div className="text-green-700 text-sm">We&apos;ll contact you soon with your free estimate.</div>
           </div>
         )}
 

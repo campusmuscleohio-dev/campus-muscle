@@ -73,9 +73,9 @@ export default function ServiceArea({ className }: ServiceAreaProps) {
             </div>
 
             <div className="bg-gradient-to-r from-[#D91D18] to-[#9C1B17] text-[#FFF6EE] p-6 rounded-lg">
-              <h4 className="text-lg font-semibold mb-3 text-[#FFF6EE]">Don't See Your Area?</h4>
+              <h4 className="text-lg font-semibold mb-3 text-[#FFF6EE]">Don&apos;t See Your Area?</h4>
               <p className="text-[#CCA09C] mb-4">
-                We're expanding our service area regularly. Give us a call and we'll see if we can help!
+                We&apos;re expanding our service area regularly. Give us a call and we&apos;ll see if we can help!
               </p>
               <a 
                 href="tel:+13304324056"

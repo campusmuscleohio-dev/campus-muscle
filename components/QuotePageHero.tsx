@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils';
-import { theme } from '@/lib/theme';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
@@ -23,7 +22,7 @@ export default function QuotePageHero({ className }: QuotePageHeroProps) {
             Get Your Free Quote
           </h1>
           <p className="text-lg text-[#9F4C49] leading-relaxed">
-            Fill out the form below and we'll get back to you with a personalized quote
+            Fill out the form below and we&apos;ll get back to you with a personalized quote
           </p>
         </div>
       </div>

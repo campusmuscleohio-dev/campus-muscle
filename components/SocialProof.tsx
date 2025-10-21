@@ -81,7 +81,7 @@ export default function SocialProof({ className }: SocialProofProps) {
             What Our Customers Say
           </h2>
           <p className="text-lg text-[#9F4C49] max-w-3xl mx-auto">
-            Don't just take our word for it. See why Columbus residents trust Campus Muscle.
+            Don&apos;t just take our word for it. See why Columbus residents trust Campus Muscle.
           </p>
         </div>
 
