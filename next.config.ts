@@ -13,8 +13,10 @@ const nextConfig: NextConfig = {
     ],
   },
   // Increase server action body size limit for file uploads (default is 1MB)
-  serverActions: {
-    bodySizeLimit: '10mb', // Allows up to ~5 images at 2MB each
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '10mb', // Allows up to ~5 images at 2MB each
+    },
   },
 };
 
