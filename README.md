@@ -1,3 +1,24 @@
+client side error:
+Uncaught Exception: Error: Body exceeded 1 MB limit.
+To configure the body size limit for Server Actions, see: https://nextjs.org/docs/app/api-reference/next-config-js/serverActions#bodysizelimit
+    at Transform.transform [as _transform] (/var/task/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:14:15059)
+    at Transform._write (node:internal/streams/transform:171:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at IncomingMessage.ondata (node:internal/streams/readable:1009:22)
+    at IncomingMessage.emit (node:events:518:28)
+    at /opt/rust/nodejs.js:16:2315
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at /opt/rust/nodejs.js:16:2303
+Error: Body exceeded 1 MB limit.
+To configure the body size limit for Server Actions, see: https://nextjs.org/docs/app/api-reference/next-config-js/serverActions#bodysizelimit
+    at <unknown> (../../opt/rust/nodejs.js:16:2315)
+    at <unknown> (../../opt/rust/nodejs.js:16:2303) {
+  statusCode: 413
+}
+Node.js process exited with exit status: 129. The logs above can help with debugging the issue.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
