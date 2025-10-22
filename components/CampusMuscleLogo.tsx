@@ -31,7 +31,7 @@ interface Props {
 }
 
 const sizeMap: Record<LogoSize, { word: string; tag: string; gap: string } > = {
-  sm: { word: "text-2xl md:text-3xl", tag: "text-[10px] md:text-xs", gap: "gap-1" },
+  sm: { word: "text-xl md:text-2xl", tag: "text-[10px] md:text-xs", gap: "gap-1" },
   md: { word: "text-4xl md:text-5xl", tag: "text-xs md:text-sm", gap: "gap-1.5" },
   lg: { word: "text-5xl md:text-6xl", tag: "text-sm md:text-base", gap: "gap-2" },
 };

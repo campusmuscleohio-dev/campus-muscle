@@ -12,13 +12,13 @@ interface QuoteFormSectionProps {
 
 function SubmitButton() {
   const { pending } = useFormStatus();
-  
+
   return (
     <button
       type="submit"
       disabled={pending}
       className={cn(
-        "w-full font-semibold py-4 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
+        "w-full font-semibold h-14 md:h-11 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
         theme.effects.button.primary,
         theme.effects.shadow.glow
       )}
@@ -93,7 +93,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
               <button
                 onClick={() => setMessage(null)}
                 className={cn(
-                  "w-full py-3 px-6 rounded-lg font-semibold transition-colors",
+                  "w-full h-12 md:h-10 px-6 rounded-lg font-semibold transition-colors",
                   message.type === 'success'
                     ? "bg-green-600 hover:bg-green-700 text-white"
                     : "bg-red-600 hover:bg-red-700 text-white"
@@ -109,10 +109,10 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
           
           {/* Contact Information */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
+            <h2 className="text-xl md:text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
               Contact Information
             </h2>
-            
+
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-[#000E0D] mb-2">
@@ -123,10 +123,10 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                   name="fullName"
                   required
                   maxLength={1000}
-                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                  className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-[#000E0D] mb-2">
                   Phone Number *
@@ -136,11 +136,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                   name="phoneNumber"
                   required
                   maxLength={1000}
-                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                  className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 />
               </div>
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
                 E-mail (optional)
@@ -149,17 +149,17 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 type="email"
                 name="email"
                 maxLength={1000}
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               />
             </div>
           </div>
 
           {/* Service Details */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
+            <h2 className="text-xl md:text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
               Service Details
             </h2>
-            
+
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
                 Which service do you need? *
@@ -167,7 +167,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
               <select
                 name="service"
                 required
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select a service</option>
                 <option value="Junk Removal">Junk Removal</option>
@@ -178,7 +178,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 <option value="An Odd Job">An Odd Job</option>
               </select>
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
                 Brief Description of the Job *
@@ -188,11 +188,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 required
                 maxLength={1000}
                 rows={4}
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] resize-vertical"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] resize-vertical"
                 placeholder="Please describe what you need help with..."
               />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
                 Where are the items or work located? *
@@ -200,7 +200,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
               <select
                 name="itemLocation"
                 required
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select location</option>
                 <option value="Curbside / Driveway / Garage">Curbside / Driveway / Garage</option>
@@ -215,10 +215,10 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
 
           {/* Scheduling */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
+            <h2 className="text-xl md:text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
               Scheduling
             </h2>
-            
+
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-[#000E0D] mb-2">
@@ -227,7 +227,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 <select
                   name="timeline"
                   required
-                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                  className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
                   <option value="">Select timeline</option>
                   <option value="ASAP">ASAP</option>
@@ -236,14 +236,14 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                   <option value="Flexible">Flexible</option>
                 </select>
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-[#000E0D] mb-2">
                   Preferred time of day (optional)
                 </label>
                 <select
                   name="preferredTime"
-                  className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                  className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
                   <option value="">Select time</option>
                   <option value="Morning (8AM–12PM)">Morning (8AM–12PM)</option>
@@ -257,10 +257,10 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
 
           {/* Contact & Location */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
+            <h2 className="text-xl md:text-2xl font-semibold text-[#000E0D] border-b border-[#F2E4DE] pb-2">
               Contact & Location
             </h2>
-            
+
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
                 What&apos;s the best way to contact you? *
@@ -268,7 +268,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
               <select
                 name="contactMethod"
                 required
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select contact</option>
                 <option value="Text">Text</option>
@@ -276,7 +276,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 <option value="E-mail">E-mail</option>
               </select>
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
                 Job Address *
@@ -286,11 +286,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 name="jobAddress"
                 required
                 maxLength={1000}
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 placeholder="Enter the full address where service is needed"
               />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-[#000E0D] mb-2">
                 Photos to help quote (Upload up to 5) - optional
@@ -301,7 +301,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 multiple
                 accept="image/*"
                 onChange={handleFileChange}
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#F2E4DE] file:text-[#000E0D] hover:file:bg-[#CCA09C]"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#F2E4DE] file:text-[#000E0D] hover:file:bg-[#CCA09C]"
               />
               <p className="text-sm text-gray-500 mt-1">
                 Photos help us provide more accurate quotes
@@ -317,7 +317,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
               </label>
               <select
                 name="hearAboutUs"
-                className="w-full px-4 py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
+                className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select an option</option>
                 <option value="Saw a flyer">Saw a flyer</option>

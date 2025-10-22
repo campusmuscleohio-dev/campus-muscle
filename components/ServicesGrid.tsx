@@ -12,12 +12,12 @@ interface ServiceCardProps {
 
 function ServiceCard({ icon, title, description }: ServiceCardProps) {
   return (
-    <div className={cn("bg-[#FFFBF4] p-5 rounded-lg border border-[#F2E4DE] hover:shadow-lg transition-all duration-300 group", theme.effects.shadow.soft)}>
+    <div className={cn("bg-[#FFFBF4] p-4 md:p-5 rounded-lg border border-[#F2E4DE] hover:shadow-lg transition-all duration-300 group", theme.effects.shadow.soft)}>
       <div className="flex items-center gap-2 mb-3">
         <div className="p-2 bg-[#CCA09C]/20 rounded-lg group-hover:bg-[#CCA09C]/30 transition-colors">
           {icon}
         </div>
-        <h3 className="text-base font-semibold text-[#000E0D]">{title}</h3>
+        <h3 className="text-sm md:text-base font-semibold text-[#000E0D]">{title}</h3>
       </div>
       <p className="text-sm text-[#9F4C49]">{description}</p>
     </div>
@@ -68,21 +68,21 @@ export default function ServicesGrid({ className }: ServicesGridProps) {
   return (
     <section className={cn(theme.spacing.section, "bg-[#FFF6EE]", className)}>
       <div className={theme.spacing.container}>
-        <div className="text-center mb-12">
-          <h2 className={cn("text-2xl md:text-3xl font-bold mb-3", theme.gradients.text.heading)}>
+        <div className="text-center mb-10 md:mb-12">
+          <h2 className={cn("text-3xl md:text-4xl font-bold mb-3", theme.gradients.text.heading)}>
             Our Services
           </h2>
-          <p className="text-lg text-[#9F4C49] max-w-3xl mx-auto">
+          <p className="text-base md:text-lg text-[#9F4C49] max-w-3xl mx-auto">
             Comprehensive junk removal and moving help services. We&apos;re your one-stop solution for getting things done right.
           </p>
         </div>
 
         {/* Junk Removal Services */}
-        <div className="mb-12">
-          <h3 className="text-xl font-bold text-[#000E0D] mb-6 text-center">
+        <div className="mb-10 md:mb-12">
+          <h3 className="text-lg md:text-xl font-bold text-[#000E0D] mb-6 text-center">
             Junk Removal
           </h3>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-5">
             {junkRemovalServices.map((service, index) => (
               <ServiceCard
                 key={index}
@@ -96,10 +96,10 @@ export default function ServicesGrid({ className }: ServicesGridProps) {
 
         {/* Moving Help Services */}
         <div>
-          <h3 className="text-xl font-bold text-[#000E0D] mb-6 text-center">
+          <h3 className="text-lg md:text-xl font-bold text-[#000E0D] mb-6 text-center">
             Moving Help
           </h3>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-5">
             {movingServices.map((service, index) => (
               <ServiceCard
                 key={index}

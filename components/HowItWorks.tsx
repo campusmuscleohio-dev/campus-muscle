@@ -15,20 +15,20 @@ function Step({ number, icon, title, description }: StepProps) {
   return (
     <div className="text-center space-y-4">
       {/* Step Number */}
-      <div className={cn("inline-flex items-center justify-center w-10 h-10 text-[#FFF6EE] rounded-full text-lg font-bold mb-3", theme.effects.button.primary)}>
+      <div className={cn("inline-flex items-center justify-center w-12 h-12 md:w-10 md:h-10 text-[#FFF6EE] rounded-full text-lg font-bold mb-3", theme.effects.button.primary)}>
         {number}
       </div>
-      
+
       {/* Icon */}
       <div className="flex justify-center">
         <div className="p-2 bg-[#CCA09C]/20 rounded-lg">
           {icon}
         </div>
       </div>
-      
+
       {/* Content */}
       <div className="space-y-2">
-        <h3 className="text-lg font-semibold text-[#000E0D]">{title}</h3>
+        <h3 className="text-base md:text-lg font-semibold text-[#000E0D]">{title}</h3>
         <p className="text-sm text-[#9F4C49] max-w-xs mx-auto">{description}</p>
       </div>
     </div>
@@ -66,17 +66,17 @@ export default function HowItWorks({ className }: HowItWorksProps) {
   return (
     <section className={cn(theme.spacing.section, "bg-[#FFFBF4]", className)}>
       <div className={theme.spacing.container}>
-        <div className="text-center mb-12">
-          <h2 className={cn("text-2xl md:text-3xl font-bold mb-3", theme.gradients.text.heading)}>
+        <div className="text-center mb-10 md:mb-12">
+          <h2 className={cn("text-3xl md:text-4xl font-bold mb-3", theme.gradients.text.heading)}>
             How It Works
           </h2>
-          <p className="text-lg text-[#9F4C49] max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-[#9F4C49] max-w-2xl mx-auto">
             Getting your junk removal or moving job completed is simple with our 4-step process.
           </p>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
           {steps.map((step, index) => (
             <Step
               key={index}

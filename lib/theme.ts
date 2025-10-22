@@ -99,8 +99,42 @@ export const theme = {
   },
 
   spacing: {
-    section: 'py-20',
-    container: 'max-w-7xl mx-auto px-6',
+    section: 'py-12 md:py-20',        // 48px mobile → 80px desktop
+    container: 'max-w-7xl mx-auto px-4 md:px-6',  // 16px mobile → 24px desktop
+    sectionGap: 'space-y-12 md:space-y-16',
+    cardPadding: 'p-6 md:p-8',
+  },
+
+  // Mobile-first responsive utilities (375px minimum, breakpoint at 768px)
+  responsive: {
+    // Typography scale (15-20% smaller on mobile)
+    typography: {
+      h1: 'text-4xl md:text-5xl',      // 36px → 48px (~17% reduction)
+      h2: 'text-3xl md:text-4xl',      // 30px → 36px (~17% reduction)
+      h3: 'text-2xl md:text-3xl',      // 24px → 30px (~20% reduction)
+      h4: 'text-xl md:text-2xl',       // 20px → 24px (~17% reduction)
+      body: 'text-base md:text-lg',    // 16px → 18px
+      small: 'text-sm md:text-base',   // 14px → 16px
+    },
+
+    // Button sizing (48-56px mobile for better touch targets)
+    button: {
+      sm: 'h-11 md:h-9 px-4 md:px-3',       // 44px → 36px
+      default: 'h-12 md:h-10 px-5 md:px-4', // 48px → 40px
+      lg: 'h-14 md:h-11 px-6',              // 56px → 44px
+    },
+
+    // Layout utilities
+    grid: {
+      twoCol: 'grid grid-cols-1 md:grid-cols-2',
+      threeCol: 'grid grid-cols-1 md:grid-cols-3',
+    },
+
+    // Touch-friendly spacing
+    touchSpacing: {
+      inputPadding: 'px-4 py-4 md:py-3',  // 56px height mobile → 48px desktop
+      formGap: 'space-y-6 md:space-y-4',
+    },
   },
 
   animations: {
