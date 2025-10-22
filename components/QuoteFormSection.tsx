@@ -33,8 +33,29 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
+
+    // Check number of files
     if (files.length > 5) {
       alert('Please select a maximum of 5 files.');
+      e.target.value = ''; // Clear the input
+      return;
+    }
+
+    // Check individual file size (max 3MB per file)
+    const maxFileSize = 3 * 1024 * 1024; // 3MB in bytes
+    const oversizedFile = files.find(file => file.size > maxFileSize);
+    if (oversizedFile) {
+      alert(`File "${oversizedFile.name}" is too large. Maximum file size is 3MB. Please compress your images or select smaller files.`);
+      e.target.value = ''; // Clear the input
+      return;
+    }
+
+    // Check total size (max 8MB total to stay under 10MB server limit)
+    const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+    const maxTotalSize = 8 * 1024 * 1024; // 8MB in bytes
+    if (totalSize > maxTotalSize) {
+      const totalSizeMB = (totalSize / (1024 * 1024)).toFixed(2);
+      alert(`Total file size (${totalSizeMB}MB) exceeds the 8MB limit. Please select fewer or smaller images.`);
       e.target.value = ''; // Clear the input
       return;
     }
@@ -304,7 +325,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C] file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#F2E4DE] file:text-[#000E0D] hover:file:bg-[#CCA09C]"
               />
               <p className="text-sm text-gray-500 mt-1">
-                Photos help us provide more accurate quotes
+                Photos help us provide more accurate quotes. Max 3MB per file, 8MB total.
               </p>
             </div>
           </div>
