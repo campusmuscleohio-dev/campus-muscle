@@ -24,15 +24,15 @@ model People {
 
 model Property {
   redfin_id      String      @id
-  url            String?
-  property_type  String?
+  url            String
+  property_type  String
   unit_number    String?
-  address        String?
-  city           String?
-  state          String?
-  zipcode        String?
-  status         String?
-  price          Float?
+  address        String
+  city           String
+  state          String
+  zipcode        String
+  status         String
+  price          Float
   year_built     Int?
   listing_date   DateTime?
   last_sold_date DateTime?
@@ -40,21 +40,49 @@ model Property {
   updated_at     DateTime    @updatedAt
   homeowners     Homeowner[]
 
+  @@index([zipcode])
+  @@index([status])
   @@map("properties")
 }
 
 model Homeowner {
-  id                 String   @id @default(uuid())
+  id                 Int           @id @default(autoincrement())
   property_redfin_id String
-  property_address   String?
+  property_address   String
   first_name         String?
   last_name          String?
   emails             Json?
-  phone_numbers      Json?
-  owner_metadata     Json?
-  created_at         DateTime @default(now())
-  updated_at         DateTime @updatedAt
-  property           Property @relation(fields: [property_redfin_id], references: [redfin_id])
+  address_name_match Boolean?
+  deceased           Boolean       @default(false)
+  litigator          Boolean       @default(false)
+  tcpa_blacklisted   Boolean       @default(false)
+  source             String?
+  created_at         DateTime      @default(now())
+  updated_at         DateTime      @updatedAt
+  property           Property      @relation(fields: [property_redfin_id], references: [redfin_id])
+  phone_numbers      PhoneNumber[]
 
+  @@index([property_redfin_id])
+  @@index([property_address])
   @@map("homeowners")
+}
+
+model PhoneNumber {
+  homeowner_id   Int      @default(0)
+  priority       Int
+  phone_number   String
+  is_valid       Boolean?
+  activity_score Int?
+  type           String?
+  name_match     Boolean?
+  carrier        String?
+  reachable      Boolean?
+  dnc            Boolean?
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+  homeowner      Homeowner @relation(fields: [homeowner_id], references: [id], onDelete: Cascade)
+
+  @@id([homeowner_id, priority])
+  @@index([phone_number])
+  @@map("phone_numbers")
 }

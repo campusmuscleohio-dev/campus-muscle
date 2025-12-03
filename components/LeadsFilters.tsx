@@ -70,21 +70,49 @@ export default function LeadsFiltersComponent({ onFilterChange, filterOptions }:
 
       {/* Advanced Filters */}
       {showFilters && (
-        <div className="mt-4 pt-4 border-t border-[#F2E4DE] grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Status */}
-          <div>
-            <label className="block text-sm font-medium text-[#000E0D] mb-2">Status</label>
-            <select
-              value={filters.status || ''}
-              onChange={(e) => handleFilterChange('status', e.target.value)}
-              className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] bg-[#FFF6EE]"
-            >
-              <option value="">All Statuses</option>
-              {filterOptions.statuses.map(status => (
-                <option key={status} value={status}>{status}</option>
-              ))}
-            </select>
+        <div className="mt-4 pt-4 border-t border-[#F2E4DE]">
+          {/* Filter Checkboxes */}
+          <div className="mb-4 grid md:grid-cols-2 gap-3">
+            <div className="p-3 bg-[#FFF6EE] rounded-lg border border-[#F2E4DE]">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={filters.hasContact || false}
+                  onChange={(e) => handleFilterChange('hasContact', e.target.checked || undefined)}
+                  className="w-4 h-4 text-[#D91D18] bg-[#FFFBF4] border-[#F2E4DE] rounded focus:ring-2 focus:ring-[#D91D18] cursor-pointer"
+                />
+                <span className="text-sm font-medium text-[#000E0D]">Only show properties with homeowner contact</span>
+              </label>
+            </div>
+
+            <div className="p-3 bg-[#FFF6EE] rounded-lg border border-[#F2E4DE]">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={filters.excludeLLCs || false}
+                  onChange={(e) => handleFilterChange('excludeLLCs', e.target.checked || undefined)}
+                  className="w-4 h-4 text-[#D91D18] bg-[#FFFBF4] border-[#F2E4DE] rounded focus:ring-2 focus:ring-[#D91D18] cursor-pointer"
+                />
+                <span className="text-sm font-medium text-[#000E0D]">Exclude properties owned by LLCs/corporations</span>
+              </label>
+            </div>
           </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Status */}
+            <div>
+              <label className="block text-sm font-medium text-[#000E0D] mb-2">Status</label>
+              <select
+                value={filters.status || ''}
+                onChange={(e) => handleFilterChange('status', e.target.value)}
+                className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] bg-[#FFF6EE]"
+              >
+                <option value="">All Statuses</option>
+                {filterOptions.statuses.map(status => (
+                  <option key={status} value={status}>{status}</option>
+                ))}
+              </select>
+            </div>
 
           {/* Property Type */}
           <div>
@@ -135,6 +163,7 @@ export default function LeadsFiltersComponent({ onFilterChange, filterOptions }:
                 className="w-1/2 px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] bg-[#FFF6EE]"
               />
             </div>
+          </div>
           </div>
         </div>
       )}

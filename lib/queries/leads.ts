@@ -4,7 +4,13 @@ import { db } from '@/lib/db'
 import { Prisma } from '@prisma/client'
 
 export type LeadWithHomeowner = Prisma.PropertyGetPayload<{
-  include: { homeowners: true }
+  include: {
+    homeowners: {
+      include: {
+        phone_numbers: true
+      }
+    }
+  }
 }>
 
 export type LeadsFilters = {
@@ -16,6 +22,8 @@ export type LeadsFilters = {
   fromDate?: Date
   toDate?: Date
   searchQuery?: string
+  hasContact?: boolean
+  excludeLLCs?: boolean
 }
 
 export type SortConfig = {
@@ -71,6 +79,38 @@ export async function getLeads({
     ]
   }
 
+  if (filters.hasContact) {
+    where.homeowners = {
+      some: {}
+    }
+  }
+
+  if (filters.excludeLLCs) {
+    where.homeowners = {
+      ...where.homeowners,
+      none: {
+        OR: [
+          { last_name: { contains: 'LLC', mode: 'insensitive' } },
+          { last_name: { contains: 'L.L.C', mode: 'insensitive' } },
+          { last_name: { contains: 'Inc', mode: 'insensitive' } },
+          { last_name: { contains: 'Corp', mode: 'insensitive' } },
+          { last_name: { contains: 'Company', mode: 'insensitive' } },
+          { last_name: { contains: 'Trust', mode: 'insensitive' } },
+          { last_name: { contains: 'LP', mode: 'insensitive' } },
+          { last_name: { contains: 'LLP', mode: 'insensitive' } },
+          { first_name: { contains: 'LLC', mode: 'insensitive' } },
+          { first_name: { contains: 'L.L.C', mode: 'insensitive' } },
+          { first_name: { contains: 'Inc', mode: 'insensitive' } },
+          { first_name: { contains: 'Corp', mode: 'insensitive' } },
+          { first_name: { contains: 'Company', mode: 'insensitive' } },
+          { first_name: { contains: 'Trust', mode: 'insensitive' } },
+          { first_name: { contains: 'LP', mode: 'insensitive' } },
+          { first_name: { contains: 'LLP', mode: 'insensitive' } },
+        ]
+      }
+    }
+  }
+
   // Build orderBy
   const orderBy: Prisma.PropertyOrderByWithRelationInput = {
     [sort.field]: sort.direction
@@ -81,7 +121,15 @@ export async function getLeads({
       db.property.findMany({
         where,
         include: {
-          homeowners: true
+          homeowners: {
+            include: {
+              phone_numbers: {
+                orderBy: {
+                  priority: 'asc'
+                }
+              }
+            }
+          }
         },
         orderBy,
         skip,
@@ -117,26 +165,23 @@ export async function getFilterOptions() {
   try {
     const [statuses, propertyTypes, cities] = await Promise.all([
       db.property.findMany({
-        where: { status: { not: null } },
         select: { status: true },
         distinct: ['status']
       }),
       db.property.findMany({
-        where: { property_type: { not: null } },
         select: { property_type: true },
         distinct: ['property_type']
       }),
       db.property.findMany({
-        where: { city: { not: null } },
         select: { city: true },
         distinct: ['city']
       })
     ])
 
     return {
-      statuses: statuses.map(s => s.status).filter(Boolean) as string[],
-      propertyTypes: propertyTypes.map(p => p.property_type).filter(Boolean) as string[],
-      cities: cities.map(c => c.city).filter(Boolean) as string[]
+      statuses: statuses.map(s => s.status),
+      propertyTypes: propertyTypes.map(p => p.property_type),
+      cities: cities.map(c => c.city)
     }
   } catch (error) {
     console.error('Error fetching filter options:', error)
