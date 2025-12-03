@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:resend.com)",
-      "Bash(del \"C:\\Users\\nhleo\\Downloads\\campus-muscle\\prisma.ts\")"
+      "Bash(del \"C:\\Users\\nhleo\\Downloads\\campus-muscle\\prisma.ts\")",
+      "Bash(npx prisma generate:*)",
+      "Bash(taskkill:*)",
+      "Bash(timeout /t 5)"
     ],
     "deny": [],
     "ask": []

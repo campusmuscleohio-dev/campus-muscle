@@ -21,3 +21,40 @@ model People {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model Property {
+  redfin_id      String      @id
+  url            String?
+  property_type  String?
+  unit_number    String?
+  address        String?
+  city           String?
+  state          String?
+  zipcode        String?
+  status         String?
+  price          Float?
+  year_built     Int?
+  listing_date   DateTime?
+  last_sold_date DateTime?
+  created_at     DateTime    @default(now())
+  updated_at     DateTime    @updatedAt
+  homeowners     Homeowner[]
+
+  @@map("properties")
+}
+
+model Homeowner {
+  id                 String   @id @default(uuid())
+  property_redfin_id String
+  property_address   String?
+  first_name         String?
+  last_name          String?
+  emails             Json?
+  phone_numbers      Json?
+  owner_metadata     Json?
+  created_at         DateTime @default(now())
+  updated_at         DateTime @updatedAt
+  property           Property @relation(fields: [property_redfin_id], references: [redfin_id])
+
+  @@map("homeowners")
+}
