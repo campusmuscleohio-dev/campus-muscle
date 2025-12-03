@@ -1,20 +1,55 @@
 'use client'
 
-import { useState, Fragment } from 'react'
-import { ChevronDown, ChevronUp, Phone, Mail, ExternalLink } from 'lucide-react'
-import { theme } from '@/lib/theme'
+import { useState, Fragment, useEffect } from 'react'
+import { ChevronDown, ChevronUp, Phone, Mail, ExternalLink, Check, X, Edit2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { LeadWithHomeowner } from '@/lib/queries/leads'
+import { updateHomeownerContacted, updateHomeownerJobCost } from '@/lib/actions/homeowner'
+
+// Extract the Homeowner type from LeadWithHomeowner
+type HomeownerFromLead = LeadWithHomeowner['homeowners'][number]
+
+type PhoneNumber = {
+  phone_number: string
+  activity_score: number | null
+  is_valid: boolean | null
+  dnc: boolean | null
+  type: string | null
+}
+
+type Homeowner = {
+  id: number
+  first_name: string | null
+  last_name: string | null
+  emails: unknown
+  phone_numbers: PhoneNumber[]
+  address_name_match: boolean | null
+  deceased: boolean
+  litigator: boolean
+  tcpa_blacklisted: boolean
+  contacted: boolean
+  job_cost: number | null
+  paid_out: boolean
+}
 
 interface LeadsTableProps {
   leads: LeadWithHomeowner[]
   onSort: (field: string) => void
   sortField: string
   sortDirection: 'asc' | 'desc'
+  onRefresh?: () => void
 }
 
-export default function LeadsTable({ leads, onSort, sortField, sortDirection }: LeadsTableProps) {
+export default function LeadsTable({ leads, onSort, sortField, sortDirection, onRefresh }: LeadsTableProps) {
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set())
+  const [editingJobCost, setEditingJobCost] = useState<number | null>(null)
+  const [jobCostValue, setJobCostValue] = useState<string>('')
+  const [localLeads, setLocalLeads] = useState<LeadWithHomeowner[]>(leads)
+
+  // Update local state when leads prop changes
+  useEffect(() => {
+    setLocalLeads(leads)
+  }, [leads])
 
   const toggleRow = (id: string) => {
     setExpandedRows(prev => {
@@ -26,6 +61,69 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
       }
       return next
     })
+  }
+
+  const handleContactedToggle = async (homeownerId: number, currentValue: boolean) => {
+    // Optimistic update
+    setLocalLeads(prevLeads =>
+      prevLeads.map(lead => ({
+        ...lead,
+        homeowners: lead.homeowners.map((ho: HomeownerFromLead) =>
+          ho.id === homeownerId ? { ...ho, contacted: !currentValue } : ho
+        )
+      }))
+    )
+
+    const result = await updateHomeownerContacted(homeownerId, !currentValue)
+
+    // If update failed, revert
+    if (!result.success) {
+      setLocalLeads(leads)
+    }
+
+    // Trigger refresh if available
+    if (onRefresh) {
+      onRefresh()
+    }
+  }
+
+  const handleJobCostEdit = (homeownerId: number, currentValue: number | null) => {
+    setEditingJobCost(homeownerId)
+    setJobCostValue(currentValue?.toString() || '')
+  }
+
+  const handleJobCostSave = async (homeownerId: number) => {
+    const value = jobCostValue === '' ? null : parseInt(jobCostValue)
+
+    // Optimistic update
+    setLocalLeads(prevLeads =>
+      prevLeads.map(lead => ({
+        ...lead,
+        homeowners: lead.homeowners.map((ho: HomeownerFromLead) =>
+          ho.id === homeownerId ? { ...ho, job_cost: value } : ho
+        )
+      }))
+    )
+
+    const result = await updateHomeownerJobCost(homeownerId, value)
+
+    setEditingJobCost(null)
+    setJobCostValue('')
+
+    // If update failed, revert
+    if (!result.success) {
+      setLocalLeads(leads)
+    }
+
+    // Trigger refresh if available
+    if (onRefresh) {
+      onRefresh()
+    }
+  }
+
+  const handleJobCostCancel = () => {
+    setEditingJobCost(null)
+    setJobCostValue('')
   }
 
   const SortButton = ({ field, label }: { field: string; label: string }) => (
@@ -50,7 +148,7 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
     return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   }
 
-  const getPrimaryContact = (homeowner: any) => {
+  const getPrimaryContact = (homeowner: Homeowner) => {
     const emails = homeowner.emails ? (Array.isArray(homeowner.emails) ? homeowner.emails : [homeowner.emails]) : []
     const phones = homeowner.phone_numbers || []
     const primaryPhone = phones.length > 0 ? phones[0].phone_number : 'N/A'
@@ -63,7 +161,7 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
     }
   }
 
-  if (leads.length === 0) {
+  if (localLeads.length === 0) {
     return (
       <div className="bg-[#FFFBF4] rounded-lg shadow-lg border border-[#F2E4DE] p-12 text-center">
         <p className="text-[#9F4C49]">No leads found matching your filters.</p>
@@ -96,10 +194,12 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
               </th>
               <th className="px-4 py-3 text-left text-sm font-semibold">Owner</th>
               <th className="px-4 py-3 text-left text-sm font-semibold">Primary Contact</th>
+              <th className="px-4 py-3 text-left text-sm font-semibold">Contacted</th>
+              <th className="px-4 py-3 text-left text-sm font-semibold">Job Cost</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#F2E4DE]">
-            {leads.map((lead) => {
+            {localLeads.map((lead) => {
               const isExpanded = expandedRows.has(lead.redfin_id)
               const homeowner = lead.homeowners[0]
               const contact = homeowner ? getPrimaryContact(homeowner) : null
@@ -221,12 +321,70 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
                         </div>
                       )}
                     </td>
+                    <td className="px-4 py-3">
+                      {homeowner && (
+                        <button
+                          onClick={() => handleContactedToggle(homeowner.id, homeowner.contacted)}
+                          className={cn(
+                            "px-3 py-1 rounded-full text-xs font-medium transition-colors",
+                            homeowner.contacted
+                              ? "bg-green-100 text-green-800 hover:bg-green-200"
+                              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                          )}
+                        >
+                          {homeowner.contacted ? 'Yes' : 'No'}
+                        </button>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
+                      {homeowner && (
+                        editingJobCost === homeowner.id ? (
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="number"
+                              value={jobCostValue}
+                              onChange={(e) => setJobCostValue(e.target.value)}
+                              placeholder="Cost"
+                              className="w-24 px-2 py-1 text-sm border border-[#F2E4DE] rounded focus:outline-none focus:ring-2 focus:ring-[#D91D18]"
+                              autoFocus
+                            />
+                            <button
+                              onClick={() => handleJobCostSave(homeowner.id)}
+                              className="p-1 text-green-600 hover:bg-green-50 rounded"
+                              title="Save"
+                            >
+                              <Check className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={handleJobCostCancel}
+                              className="p-1 text-red-600 hover:bg-red-50 rounded"
+                              title="Cancel"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <span className="text-[#000E0D] font-medium">
+                              {homeowner.job_cost ? `$${homeowner.job_cost.toLocaleString()}` : 'Not set'}
+                            </span>
+                            <button
+                              onClick={() => handleJobCostEdit(homeowner.id, homeowner.job_cost)}
+                              className="p-1 text-[#9F4C49] hover:bg-[#FFF6EE] rounded"
+                              title="Edit"
+                            >
+                              <Edit2 className="w-3 h-3" />
+                            </button>
+                          </div>
+                        )
+                      )}
+                    </td>
                   </tr>
 
                   {/* Expanded Row */}
                   {isExpanded && (
                     <tr className={isHighRisk ? "bg-red-100" : "bg-[#FFF6EE]"}>
-                      <td colSpan={8} className="px-4 py-4">
+                      <td colSpan={10} className="px-4 py-4">
                         <div className="grid md:grid-cols-2 gap-6">
                           {/* Property Details */}
                           <div>
@@ -271,7 +429,7 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
                                   <dt className="font-medium text-[#000E0D] mb-2 text-sm">Phone Numbers:</dt>
                                   <dd className="space-y-1">
                                     {contact.allPhones.length > 0 ? (
-                                      contact.allPhones.map((phone: any, i: number) => (
+                                      contact.allPhones.map((phone: PhoneNumber, i: number) => (
                                         <div key={i} className="flex items-start gap-2">
                                           <a
                                             href={`tel:${phone.phone_number}`}
@@ -329,7 +487,7 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
 
       {/* Mobile Cards */}
       <div className="lg:hidden divide-y divide-[#F2E4DE]">
-        {leads.map((lead) => {
+        {localLeads.map((lead) => {
           const isExpanded = expandedRows.has(lead.redfin_id)
           const homeowner = lead.homeowners[0]
           const contact = homeowner ? getPrimaryContact(homeowner) : null
@@ -379,6 +537,66 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
                   <span className="text-[#9F4C49]">Added At:</span>
                   <span className="text-[#000E0D]">{formatDate(lead.created_at)}</span>
                 </div>
+                {homeowner && (
+                  <>
+                    <div className="flex justify-between items-center">
+                      <span className="text-[#9F4C49]">Contacted:</span>
+                      <button
+                        onClick={() => handleContactedToggle(homeowner.id, homeowner.contacted)}
+                        className={cn(
+                          "px-3 py-1 rounded-full text-xs font-medium transition-colors",
+                          homeowner.contacted
+                            ? "bg-green-100 text-green-800 hover:bg-green-200"
+                            : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                        )}
+                      >
+                        {homeowner.contacted ? 'Yes' : 'No'}
+                      </button>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-[#9F4C49]">Job Cost:</span>
+                      {editingJobCost === homeowner.id ? (
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            value={jobCostValue}
+                            onChange={(e) => setJobCostValue(e.target.value)}
+                            placeholder="Cost"
+                            className="w-24 px-2 py-1 text-sm border border-[#F2E4DE] rounded focus:outline-none focus:ring-2 focus:ring-[#D91D18]"
+                            autoFocus
+                          />
+                          <button
+                            onClick={() => handleJobCostSave(homeowner.id)}
+                            className="p-1 text-green-600 hover:bg-green-50 rounded"
+                            title="Save"
+                          >
+                            <Check className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={handleJobCostCancel}
+                            className="p-1 text-red-600 hover:bg-red-50 rounded"
+                            title="Cancel"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <span className="text-[#000E0D] font-medium">
+                            {homeowner.job_cost ? `$${homeowner.job_cost.toLocaleString()}` : 'Not set'}
+                          </span>
+                          <button
+                            onClick={() => handleJobCostEdit(homeowner.id, homeowner.job_cost)}
+                            className="p-1 text-[#9F4C49] hover:bg-[#FFF6EE] rounded"
+                            title="Edit"
+                          >
+                            <Edit2 className="w-3 h-3" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
                 {homeowner && (
                   <div className="pt-2 border-t border-[#F2E4DE]">
                     <div className="flex items-center justify-between">
@@ -482,7 +700,7 @@ export default function LeadsTable({ leads, onSort, sortField, sortDirection }: 
                       {contact.allPhones.length > 0 && (
                         <div className="mb-2">
                           <p className="text-xs font-medium text-[#000E0D] mb-1">Phones:</p>
-                          {contact.allPhones.map((phone: any, i: number) => (
+                          {contact.allPhones.map((phone: PhoneNumber, i: number) => (
                             <div key={i} className="mb-1 flex items-center gap-2 flex-wrap">
                               <div className="relative group">
                                 <a href={`tel:${phone.phone_number}`} className="text-sm text-[#D91D18]">

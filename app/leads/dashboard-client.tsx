@@ -8,7 +8,7 @@ import Pagination from '@/components/Pagination'
 import { theme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { LogOut } from 'lucide-react'
-import { getLeads, getFilterOptions } from '@/lib/queries/leads'
+import { getLeads } from '@/lib/queries/leads'
 import { logout } from '@/lib/auth-utils'
 import type { LeadsFilters, SortConfig, LeadWithHomeowner } from '@/lib/queries/leads'
 

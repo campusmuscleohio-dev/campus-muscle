@@ -56,6 +56,9 @@ model Homeowner {
   deceased           Boolean       @default(false)
   litigator          Boolean       @default(false)
   tcpa_blacklisted   Boolean       @default(false)
+  contacted          Boolean       @default(false)
+  job_cost           Int?
+  paid_out           Boolean       @default(false)
   source             String?
   created_at         DateTime      @default(now())
   updated_at         DateTime      @updatedAt

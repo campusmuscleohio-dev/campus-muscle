@@ -18,7 +18,7 @@ export default function LeadsFiltersComponent({ onFilterChange, filterOptions }:
   const [showFilters, setShowFilters] = useState(false)
   const [filters, setFilters] = useState<LeadsFilters>({})
 
-  const handleFilterChange = (key: keyof LeadsFilters, value: any) => {
+  const handleFilterChange = (key: keyof LeadsFilters, value: string | number | boolean | Date | undefined) => {
     const newFilters = { ...filters, [key]: value || undefined }
     setFilters(newFilters)
     onFilterChange(newFilters)
@@ -98,10 +98,24 @@ export default function LeadsFiltersComponent({ onFilterChange, filterOptions }:
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {/* Contacted Status */}
+            <div>
+              <label className="block text-sm font-medium text-[#000E0D] mb-2">Contacted Status</label>
+              <select
+                value={filters.contactedStatus || 'all'}
+                onChange={(e) => handleFilterChange('contactedStatus', e.target.value === 'all' ? undefined : e.target.value)}
+                className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] bg-[#FFF6EE]"
+              >
+                <option value="all">All Leads</option>
+                <option value="contacted">Contacted Only</option>
+                <option value="not_contacted">Not Contacted Only</option>
+              </select>
+            </div>
+
             {/* Status */}
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">Status</label>
+              <label className="block text-sm font-medium text-[#000E0D] mb-2">Property Status</label>
               <select
                 value={filters.status || ''}
                 onChange={(e) => handleFilterChange('status', e.target.value)}

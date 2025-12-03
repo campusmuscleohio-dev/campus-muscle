@@ -24,6 +24,7 @@ export type LeadsFilters = {
   searchQuery?: string
   hasContact?: boolean
   excludeLLCs?: boolean
+  contactedStatus?: 'all' | 'contacted' | 'not_contacted'
 }
 
 export type SortConfig = {
@@ -107,6 +108,22 @@ export async function getLeads({
           { first_name: { contains: 'LP', mode: 'insensitive' } },
           { first_name: { contains: 'LLP', mode: 'insensitive' } },
         ]
+      }
+    }
+  }
+
+  if (filters.contactedStatus === 'contacted') {
+    where.homeowners = {
+      ...where.homeowners,
+      some: {
+        contacted: true
+      }
+    }
+  } else if (filters.contactedStatus === 'not_contacted') {
+    where.homeowners = {
+      ...where.homeowners,
+      some: {
+        contacted: false
       }
     }
   }

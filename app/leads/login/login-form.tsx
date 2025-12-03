@@ -21,9 +21,9 @@ export default function LoginForm() {
       await login(password)
       // If login succeeds, the server action will redirect to /leads
       // If we reach here, login failed
-    } catch (err: any) {
+    } catch (err) {
       // Check if error is from failed login
-      if (err?.message) {
+      if (err instanceof Error) {
         setError(err.message)
       } else {
         setError('Invalid password')
