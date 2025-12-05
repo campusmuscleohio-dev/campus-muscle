@@ -5,7 +5,8 @@
       "Bash(del \"C:\\Users\\nhleo\\Downloads\\campus-muscle\\prisma.ts\")",
       "Bash(npx prisma generate:*)",
       "Bash(taskkill:*)",
-      "Bash(timeout /t 5)"
+      "Bash(timeout /t 5)",
+      "Bash(npx tsc --noEmit)"
     ],
     "deny": [],
     "ask": []

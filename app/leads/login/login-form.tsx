@@ -18,11 +18,22 @@ export default function LoginForm() {
     setIsLoading(true)
 
     try {
-      await login(password)
-      // If login succeeds, the server action will redirect to /leads
-      // If we reach here, login failed
+      const result = await login(password)
+      // If we reach here, login failed (successful login redirects)
+      if (result && !result.success) {
+        setError(result.error || 'Invalid password')
+      } else {
+        setError('Invalid password')
+      }
+      setIsLoading(false)
     } catch (err) {
-      // Check if error is from failed login
+      // Next.js redirect throws a NEXT_REDIRECT error - don't catch it
+      // Only catch if it's NOT a redirect
+      if (err && typeof err === 'object' && 'digest' in err && String(err.digest).startsWith('NEXT_REDIRECT')) {
+        // This is a redirect, let it propagate
+        throw err
+      }
+      // Other errors are actual failures
       if (err instanceof Error) {
         setError(err.message)
       } else {
