@@ -3,6 +3,9 @@ import { isAuthenticated } from '@/lib/auth-utils'
 import { getLeads, getFilterOptions } from '@/lib/queries/leads'
 import DashboardClient from './dashboard-client'
 
+// Revalidate cached page data every 5 minutes
+export const revalidate = 300
+
 export default async function LeadsPage() {
   // Check authentication
   const authenticated = await isAuthenticated()

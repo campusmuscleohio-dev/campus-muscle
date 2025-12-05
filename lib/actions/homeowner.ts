@@ -1,7 +1,6 @@
 'use server'
 
 import { db } from '@/lib/db'
-import { revalidatePath } from 'next/cache'
 
 export async function updateHomeownerContacted(homeownerId: number, contacted: boolean) {
   try {
@@ -10,7 +9,6 @@ export async function updateHomeownerContacted(homeownerId: number, contacted: b
       data: { contacted }
     })
 
-    revalidatePath('/leads')
     return { success: true }
   } catch (error) {
     console.error('Error updating homeowner contacted status:', error)
@@ -25,7 +23,6 @@ export async function updateHomeownerJobCost(homeownerId: number, jobCost: numbe
       data: { job_cost: jobCost }
     })
 
-    revalidatePath('/leads')
     return { success: true }
   } catch (error) {
     console.error('Error updating homeowner job cost:', error)
@@ -40,7 +37,6 @@ export async function updateHomeownerPaidOut(homeownerId: number, paidOut: boole
       data: { paid_out: paidOut }
     })
 
-    revalidatePath('/leads')
     return { success: true }
   } catch (error) {
     console.error('Error updating homeowner paid out status:', error)
