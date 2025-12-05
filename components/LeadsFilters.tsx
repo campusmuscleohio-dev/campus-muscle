@@ -39,7 +39,7 @@ export default function LeadsFiltersComponent({ onFilterChange, filterOptions }:
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#9F4C49]" />
           <input
             type="text"
-            placeholder="Search by address, city, or zipcode..."
+            placeholder="Search by address, city, zipcode, name, or phone..."
             value={filters.searchQuery || ''}
             onChange={(e) => handleFilterChange('searchQuery', e.target.value)}
             className="w-full pl-10 pr-4 py-3 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE]"

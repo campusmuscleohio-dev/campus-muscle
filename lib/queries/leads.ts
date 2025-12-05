@@ -77,6 +77,9 @@ export async function getLeads({
       { address: { contains: filters.searchQuery, mode: 'insensitive' } },
       { city: { contains: filters.searchQuery, mode: 'insensitive' } },
       { zipcode: { contains: filters.searchQuery, mode: 'insensitive' } },
+      { homeowners: { some: { first_name: { contains: filters.searchQuery, mode: 'insensitive' } } } },
+      { homeowners: { some: { last_name: { contains: filters.searchQuery, mode: 'insensitive' } } } },
+      { homeowners: { some: { phone_numbers: { some: { phone_number: { contains: filters.searchQuery } } } } } },
     ]
   }
 
