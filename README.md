@@ -1,1 +1,1 @@
-vercel is gay.
+vercel is gay
