@@ -1,8 +1,14 @@
 'use server'
 
 import { db } from '@/lib/db'
+import { isAuthenticated } from '@/lib/auth-utils'
 
 export async function updateHomeownerContacted(homeownerId: number, contacted: boolean) {
+  const authenticated = await isAuthenticated()
+  if (!authenticated) {
+    return { success: false, error: 'Unauthorized' }
+  }
+
   try {
     await db.homeowner.update({
       where: { id: homeownerId },
@@ -17,6 +23,11 @@ export async function updateHomeownerContacted(homeownerId: number, contacted: b
 }
 
 export async function updateHomeownerJobCost(homeownerId: number, jobCost: number | null) {
+  const authenticated = await isAuthenticated()
+  if (!authenticated) {
+    return { success: false, error: 'Unauthorized' }
+  }
+
   try {
     await db.homeowner.update({
       where: { id: homeownerId },
@@ -31,6 +42,11 @@ export async function updateHomeownerJobCost(homeownerId: number, jobCost: numbe
 }
 
 export async function updateHomeownerPaidOut(homeownerId: number, paidOut: boolean) {
+  const authenticated = await isAuthenticated()
+  if (!authenticated) {
+    return { success: false, error: 'Unauthorized' }
+  }
+
   try {
     await db.homeowner.update({
       where: { id: homeownerId },

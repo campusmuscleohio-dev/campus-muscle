@@ -2,6 +2,7 @@
 
 import { db } from '@/lib/db'
 import { Prisma } from '@prisma/client'
+import { isAuthenticated } from '@/lib/auth-utils'
 
 export type LeadWithHomeowner = Prisma.PropertyGetPayload<{
   include: {
@@ -43,6 +44,19 @@ export async function getLeads({
   filters?: LeadsFilters
   sort?: SortConfig
 }) {
+  const authenticated = await isAuthenticated()
+  if (!authenticated) {
+    return {
+      leads: [],
+      pagination: {
+        page: 1,
+        pageSize,
+        total: 0,
+        totalPages: 0
+      }
+    }
+  }
+
   const skip = (page - 1) * pageSize
 
   // Build where clause from filters
@@ -182,6 +196,15 @@ export async function getLeads({
 }
 
 export async function getFilterOptions() {
+  const authenticated = await isAuthenticated()
+  if (!authenticated) {
+    return {
+      statuses: [],
+      propertyTypes: [],
+      cities: []
+    }
+  }
+
   try {
     const [statuses, propertyTypes, cities] = await Promise.all([
       db.property.findMany({
