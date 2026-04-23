@@ -14,7 +14,7 @@ const structuredData = {
   "@type": "LocalBusiness",
   "name": "Campus Muscle",
   "description": "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are.",
-  "telephone": "+1-330-432-4056",
+  "telephone": "+1-614-500-3420",
   "areaServed": {
     "@type": "City",
     "name": "Columbus",
