@@ -26,12 +26,12 @@ export default function CTASection({ className }: CTASectionProps) {
           {/* CTAs */}
           <div className="flex flex-col lg:flex-row gap-3 justify-center">
             <a
-              href="tel:+13304324056"
+              href="tel:+16145003420"
               className={cn("inline-flex items-center justify-center gap-2 h-14 lg:h-12 px-6 bg-[#FFF6EE] text-[#D91D18] rounded-lg hover:bg-[#FFFBF4] hover:text-[#9C1B17] transition-all text-base font-semibold focus:outline-none focus:ring-2 focus:ring-[#FFF6EE] focus:ring-offset-2 focus:ring-offset-[#9C1B17]", theme.effects.shadow.glow)}
               aria-label="Call Campus Muscle at 330-432-4056"
             >
               <Phone className="w-5 h-5" aria-hidden="true" />
-              Call or Text 330-432-4056
+              Call or Text 614-500-3420
             </a>
 
             <Link

@@ -29,12 +29,12 @@ export default function Hero({ className }: HeroProps) {
             {/* CTAs */}
             <div className="flex flex-col lg:flex-row gap-4">
               <a
-                href="tel:+13304324056"
+                href="tel:+16145003420"
                 className={cn("inline-flex items-center justify-center gap-2 h-14 lg:h-12 px-6 rounded-lg text-base font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2", theme.effects.button.primary, theme.effects.shadow.glow)}
-                aria-label="Call Campus Muscle at 330-432-4056"
+                aria-label="Call Campus Muscle at 614-500-3420"
               >
                 <Phone className="w-5 h-5" aria-hidden="true" />
-                Call or Text 330-432-4056
+                Call or Text 614-500-3420
               </a>
 
               <Link
