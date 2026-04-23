@@ -65,8 +65,7 @@ export default function ServiceArea({ className }: ServiceAreaProps) {
                 <h3 className="text-lg md:text-xl font-semibold text-[#000E0D]">Service Hours</h3>
               </div>
               <div className="space-y-2 text-[#9F4C49]">
-                <p><span className="font-medium">Monday - Saturday:</span> 8:00 AM - 8:00 PM</p>
-                <p><span className="font-medium">Sunday:</span> 10:00 AM - 6:00 PM</p>
+                <p><span className="font-medium">Monday - Sunday:</span> 7:00 AM - 9:00 PM</p>
                 <p className="text-sm mt-4 text-[#9F4C49]">
                   Emergency services available. Call for after-hours scheduling.
                 </p>
