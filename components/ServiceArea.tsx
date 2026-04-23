@@ -79,10 +79,10 @@ export default function ServiceArea({ className }: ServiceAreaProps) {
                 We&apos;re expanding our service area regularly. Give us a call and we&apos;ll see if we can help!
               </p>
               <a
-                href="tel:+13304324056"
+                href="tel:+16145003420"
                 className="inline-flex items-center justify-center h-11 md:h-9 px-4 md:px-3 bg-[#000E0D] hover:bg-[#9F4C49] text-[#FFF6EE] hover:text-[#FFF6EE] rounded-lg font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#FFF6EE] focus:ring-offset-2 focus:ring-offset-[#9C1B17]"
               >
-                Call 330-432-4056
+                Call 614-500-3420
               </a>
             </div>
           </div>

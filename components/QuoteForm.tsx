@@ -125,7 +125,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               onChange={handleInputChange}
               required
               className="w-full px-3 py-2 border border-[#F2E4DE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:border-transparent bg-[#FFF6EE]"
-              placeholder="(330) 432-4056"
+              placeholder="(614) 500-3420"
             />
           </div>
 
@@ -229,7 +229,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
               href="tel:+13304324056"
               className={cn("font-semibold focus:outline-none focus:underline transition-colors", theme.gradients.text.primary, "hover:text-[#9C1B17]")}
             >
-              330-432-4056
+              614-500-3420
             </a>
           </div>
         </form>
