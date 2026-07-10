@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: "Campus Muscle — Affordable Junk Removal & Moving Help in Columbus, OH",
     template: "%s | Campus Muscle"
   },
-  description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are. Call 330-432-4056 for a free quote.",
+  description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are. Call 614-500-3420 for a free quote.",
   keywords: [
     "junk removal Columbus",
     "moving help Columbus OH",

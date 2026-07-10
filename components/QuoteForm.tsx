@@ -226,7 +226,7 @@ export default function QuoteForm({ className, isOpen, onClose }: QuoteFormProps
           <div className="text-center pt-4 border-t">
             <p className="text-sm text-[#9F4C49] mb-2">Prefer to talk? Call us now:</p>
             <a 
-              href="tel:+13304324056"
+              href="tel:+16145003420"
               className={cn("font-semibold focus:outline-none focus:underline transition-colors", theme.gradients.text.primary, "hover:text-[#9C1B17]")}
             >
               614-500-3420

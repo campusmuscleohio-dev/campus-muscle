@@ -35,7 +35,7 @@ export default function FloatingCallButton({ className }: FloatingCallButtonProp
             ? "translate-y-0 opacity-100 pointer-events-auto"
             : "translate-y-4 opacity-0 pointer-events-none"
         )}
-        aria-label="Call Campus Muscle at 330-432-4056"
+        aria-label="Call Campus Muscle at 614-500-3420"
       >
         <Phone className="w-6 h-6" aria-hidden="true" />
         <span className="font-semibold text-sm">Call Now</span>
