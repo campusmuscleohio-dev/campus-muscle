@@ -1,3 +1,4 @@
+import "@/app/marketing.css";
 import NavBar from '@/components/NavBar';
 import Hero from '@/components/Hero';
 import ServicesGrid from '@/components/ServicesGrid';
@@ -50,7 +51,7 @@ export default function Home() {
       />
       
       {/* Page Content */}
-      <div className="min-h-screen">
+      <div className="cm min-h-screen">
         <NavBar />
         
         <main>

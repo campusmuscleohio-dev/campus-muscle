@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import "@/app/marketing.css";
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
 import FloatingCallButton from '@/components/FloatingCallButton';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function QuotePage() {
   return (
-    <div className="min-h-screen">
+    <div className="cm min-h-screen">
       <NavBar />
       
       <main>
