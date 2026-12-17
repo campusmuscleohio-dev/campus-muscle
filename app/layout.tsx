@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.campus-muscle.com'), // Update with your actual domain
   title: {
-    default: "Campus Muscle — Affordable Junk Removal & Moving Help in Columbus, OH",
+    default: "Campus Muscle | Moving & Junk Removal in Columbus, OH",
     template: "%s | Campus Muscle"
   },
   description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are. Call 614-500-3420 for a free quote.",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: "Campus Muscle — Affordable Junk Removal & Moving Help in Columbus, OH",
+    title: "Campus Muscle | Moving & Junk Removal in Columbus, OH",
     description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are.",
     url: "https://www.campus-muscle.com",
     siteName: "Campus Muscle",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Campus Muscle — Affordable Junk Removal & Moving Help in Columbus, OH",
+    title: "Campus Muscle | Moving & Junk Removal in Columbus, OH",
     description: "Student Owned & Operated junk removal and moving help serving Columbus + suburbs. Affordable, dependable, ready when you are.",
     images: ["/og-image.jpg"], // Same image as OpenGraph
   },

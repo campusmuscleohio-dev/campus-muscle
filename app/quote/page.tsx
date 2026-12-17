@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Get a Free Quote",
   description: "Request a free quote for junk removal or moving help in Columbus, OH. Fast response, transparent pricing. Student-owned, affordable, and reliable service.",
   openGraph: {
-    title: "Get a Free Quote — Campus Muscle",
+    title: "Get a Free Quote | Campus Muscle",
     description: "Request a free quote for junk removal or moving help in Columbus, OH. Fast response, transparent pricing.",
   },
   alternates: {
