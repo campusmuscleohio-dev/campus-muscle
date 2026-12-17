@@ -77,11 +77,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
   };
 
   return (
-    <section className={cn(theme.spacing.section, "bg-[#FFFBF4]", className)}>
+    <section className={cn("quoteBody", className)}>
       <div className={cn(theme.spacing.container, "max-w-3xl")}>
         {/* Full Screen Message Overlay */}
         {message && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div role="dialog" aria-modal="true" aria-label={message.type} className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
             <div className={cn(
               "bg-white rounded-lg p-8 max-w-md w-full text-center shadow-2xl",
               "transform transition-all duration-300"
@@ -112,7 +112,7 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
                 {message.text}
               </p>
               <button
-                onClick={() => setMessage(null)}
+                autoFocus onClick={() => setMessage(null)}
                 className={cn(
                   "w-full h-12 md:h-10 px-6 rounded-lg font-semibold transition-colors",
                   message.type === 'success'
@@ -136,12 +136,12 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
 
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-[#000E0D] mb-2">
+                <label htmlFor="fullName" className="block text-sm font-medium text-[#000E0D] mb-2">
                   Full Name *
                 </label>
                 <input
                   type="text"
-                  name="fullName"
+                  id="fullName" name="fullName"
                   required
                   maxLength={1000}
                   className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
@@ -149,12 +149,12 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#000E0D] mb-2">
+                <label htmlFor="phoneNumber" className="block text-sm font-medium text-[#000E0D] mb-2">
                   Phone Number *
                 </label>
                 <input
                   type="tel"
-                  name="phoneNumber"
+                  id="phoneNumber" name="phoneNumber"
                   required
                   maxLength={1000}
                   className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
@@ -163,12 +163,12 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-[#000E0D] mb-2">
                 E-mail (optional)
               </label>
               <input
                 type="email"
-                name="email"
+                id="email" name="email"
                 maxLength={1000}
                 className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               />
@@ -182,11 +182,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             </h2>
 
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="service" className="block text-sm font-medium text-[#000E0D] mb-2">
                 Which service do you need? *
               </label>
               <select
-                name="service"
+                id="service" name="service"
                 required
                 className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
@@ -201,11 +201,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="jobDescription" className="block text-sm font-medium text-[#000E0D] mb-2">
                 Brief Description of the Job *
               </label>
               <textarea
-                name="jobDescription"
+                id="jobDescription" name="jobDescription"
                 required
                 maxLength={1000}
                 rows={4}
@@ -215,11 +215,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="itemLocation" className="block text-sm font-medium text-[#000E0D] mb-2">
                 Where are the items or work located? *
               </label>
               <select
-                name="itemLocation"
+                id="itemLocation" name="itemLocation"
                 required
                 className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
@@ -242,11 +242,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
 
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-[#000E0D] mb-2">
+                <label htmlFor="timeline" className="block text-sm font-medium text-[#000E0D] mb-2">
                   How soon will you need this done? *
                 </label>
                 <select
-                  name="timeline"
+                  id="timeline" name="timeline"
                   required
                   className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
@@ -259,11 +259,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#000E0D] mb-2">
+                <label htmlFor="preferredTime" className="block text-sm font-medium text-[#000E0D] mb-2">
                   Preferred time of day (optional)
                 </label>
                 <select
-                  name="preferredTime"
+                  id="preferredTime" name="preferredTime"
                   className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
                 >
                   <option value="">Select time</option>
@@ -283,11 +283,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             </h2>
 
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="contactMethod" className="block text-sm font-medium text-[#000E0D] mb-2">
                 What&apos;s the best way to contact you? *
               </label>
               <select
-                name="contactMethod"
+                id="contactMethod" name="contactMethod"
                 required
                 className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
@@ -299,12 +299,12 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="jobAddress" className="block text-sm font-medium text-[#000E0D] mb-2">
                 Job Address *
               </label>
               <input
                 type="text"
-                name="jobAddress"
+                id="jobAddress" name="jobAddress"
                 required
                 maxLength={1000}
                 className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
@@ -313,12 +313,12 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="photos" className="block text-sm font-medium text-[#000E0D] mb-2">
                 Photos to help quote (Upload up to 5) - optional
               </label>
               <input
                 type="file"
-                name="photos"
+                id="photos" name="photos"
                 multiple
                 accept="image/*"
                 onChange={handleFileChange}
@@ -333,11 +333,11 @@ export default function QuoteFormSection({ className, onSubmit }: QuoteFormSecti
           {/* How did you hear about us */}
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-[#000E0D] mb-2">
+              <label htmlFor="hearAboutUs" className="block text-sm font-medium text-[#000E0D] mb-2">
                 How did you hear about us?
               </label>
               <select
-                name="hearAboutUs"
+                id="hearAboutUs" name="hearAboutUs"
                 className="w-full px-4 py-4 md:py-3 border border-[#F2E4DE] bg-[#FFFBF4] rounded-lg focus:ring-2 focus:ring-[#D91D18] focus:border-[#D91D18] outline-none transition-colors hover:border-[#CCA09C]"
               >
                 <option value="">Select an option</option>

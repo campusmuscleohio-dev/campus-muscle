@@ -1,71 +1,80 @@
-'use client';
+import Link from "next/link";
+import { ArrowUpRight, MapPin, Phone, Star } from "lucide-react";
+import Image from "next/image";
 
-import { cn } from '@/lib/utils';
-import { Phone, FileText } from 'lucide-react';
-import { theme } from '@/lib/theme';
-import Image from 'next/image';
-import Link from 'next/link';
-
-interface HeroProps {
-  className?: string;
+export function Actions() {
+  return (
+    <div className="actions">
+      <Link className="cta" href="/quote">
+        Get a free quote <ArrowUpRight />
+      </Link>
+      <a className="call" href="tel:+16145003420">
+        <Phone size={18} />
+        614-500-3420
+      </a>
+    </div>
+  );
 }
 
-export default function Hero({ className }: HeroProps) {
+export default function Hero() {
   return (
-    <section className={cn(theme.spacing.section, "md:py-24 bg-gradient-to-br from-[#FFF6EE] via-[#FFFBF4] to-[#F2E4DE]", className)}>
-      <div className={theme.spacing.container}>
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-          {/* Content */}
-          <div className="space-y-6 flex flex-col justify-center">
-            <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl font-bold text-[#000E0D] leading-tight">
-                Junk Removal & Moving Help
-              </h1>
-              <p className="text-base md:text-lg text-[#9F4C49] leading-relaxed">
-                Student Owned & Operated • Affordable, dependable, ready when you are.
-              </p>
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-col lg:flex-row gap-4">
-              <a
-                href="tel:+16145003420"
-                className={cn("inline-flex items-center justify-center gap-2 h-14 lg:h-12 px-6 rounded-lg text-base font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2", theme.effects.button.primary, theme.effects.shadow.glow)}
-                aria-label="Call Campus Muscle at 614-500-3420"
-              >
-                <Phone className="w-5 h-5" aria-hidden="true" />
-                Call or Text 614-500-3420
-              </a>
-
-              <Link
-                href="/quote"
-                className={cn("inline-flex items-center justify-center gap-2 h-14 lg:h-12 px-6 text-base font-semibold border-2 border-[#9F4C49] hover:border-[#D91D18] rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#D91D18] focus:ring-offset-2", theme.effects.button.secondary)}
-              >
-                <FileText className="w-5 h-5" aria-hidden="true" />
-                Get a Free Quote
-              </Link>
-            </div>
-
-            {/* Service Area 
-            <p className="text-base text-[#9F4C49]">
-              <span className="font-semibold text-[#000E0D]">Service Area:</span> Columbus + Suburbs
-            </p>
-            */}
-          </div>
-
-          {/* Logo Visual */}
-          <div className="flex justify-center items-center">
-            <Image
-              src="/cm_logo_trans.png"
-              alt="Campus Muscle - Student Owned & Operated"
-              width={320}
-              height={213}
-              className="w-64 md:w-80 h-auto"
-              priority
-            />
-          </div>
+    <section className="wrap intro">
+      <div>
+        <div className="kicker">
+          <MapPin size={18} /> Columbus, Ohio &amp; suburbs
+        </div>
+        <h1>
+          Moving help
+          <br />
+          <em>&amp; junk removal</em>
+        </h1>
+        <p>
+          Student-owned and operated in Columbus. From a single couch to a whole
+          apartment, we do the heavy lifting.
+        </p>
+        <Actions />
+        <div className="rating">
+          <span>
+            {[1, 2, 3, 4, 5].map((i) => (
+              <Star key={i} size={16} fill="currentColor" />
+            ))}
+          </span>
+          <strong>4.8/5</strong> average rating
         </div>
       </div>
+      <figure>
+        <Image
+          src="/cm-pics/IMG_3295.jpeg"
+          alt="Two Campus Muscle movers wrapping furniture in a garage"
+          width={1320}
+          height={1283}
+          priority
+          sizes="(max-width: 759px) 92vw, 46vw"
+        />
+        <svg
+          className="seal"
+          viewBox="0 0 120 120"
+          aria-label="Student owned and operated"
+          role="img"
+        >
+          <circle cx="60" cy="60" r="59" fill="currentColor" />
+          <defs>
+            <path
+              id="ring"
+              d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0"
+            />
+          </defs>
+          <text fill="white" fontSize="12" fontWeight="800" letterSpacing="1.6">
+            <textPath href="#ring" textLength="269">
+              STUDENT OWNED ★ STUDENT OPERATED ★{" "}
+            </textPath>
+          </text>
+          <path
+            fill="white"
+            d="M60 27 68 50 93 50 73 65 81 89 60 74 39 89 47 65 27 50 52 50Z"
+          />
+        </svg>
+      </figure>
     </section>
   );
 }
